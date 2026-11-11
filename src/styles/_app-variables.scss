@@ -1,0 +1,47 @@
+// general colors
+$app: #2c3e50;
+$app-sec: #5690b4;
+$app-accent: #3498db;
+
+// background colors:
+$bg-pri: #efefef;
+$bg-sec: #2c3e50;
+$bg-ter: white;
+
+// text colors
+$text-color-pri: #2c3e50;
+$text-color-sec: whitesmoke;
+$text-color-ter: #555;
+
+// utility colors:
+$success: yellowgreen;
+$info: deepskyblue;
+$danger: crimson;
+$warning: tomato;
+
+// button colors
+$button-pri: $app;
+$button-accent: $app-accent;
+$button-hover: $app-sec;
+
+// typography:
+$font-size-base: 12px;
+$font-weight-normal: 400;
+$font-weight-bold: 600;
+$font-family-pri: 'Helvetica Neue', 'Arial', sans-serif;
+$font-family-sec: 'Roboto', sans-serif;
+$font-family-icon: 'Font Awesome 5 Free';
+
+// layout dimentions
+$header-height: 45px;
+$footer-height: 15px;
+$rounding-pri: 8px;
+$rounding-sec: 4px;
+
+//shadows
+$shadow-pri: 0 4px 8px rgba(0, 0, 0, 0.1); //2dp
+$shadow-sec: 0 2px 10px rgba(0, 0, 0, 0.1); //4dp
+$shadow-hover: 0 8px 16px rgba(0, 0, 0, 0.2); //8dp
+
+// separator
+$separator: 1px dotted $app;

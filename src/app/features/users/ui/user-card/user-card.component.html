@@ -1,0 +1,23 @@
+<article class="account jumpy-card row row--no-wrap gap-20">
+    <i class="icon icon--help fa-solid fa-user"></i>
+
+    <div class="account__body col col--no-wrap gap-10">
+        <span>Username:</span>
+        <span class="text-accent">{{ account().username }}</span>
+        <span>Email:</span>
+        <a
+            class="text-accent"
+            [href]="'mailto:' + account().email">
+            {{ account().email }}
+        </a>
+        <span>Role:</span>
+        <span class="text-accent">{{ account().role }}</span>
+        <button
+            class="accent span-2 w100 mt-10"
+            [routerLink]="['/users/crate-edit/', account().id]"
+            routerLinkActive="router-link-active"
+            [state]="{ user: account() }">
+            Edit User
+        </button>
+    </div>
+</article>

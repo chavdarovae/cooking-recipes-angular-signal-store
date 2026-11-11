@@ -1,0 +1,26 @@
+<div class="size row row--no-wrap row--centered gap-10">
+    <span class="info">Items per page:</span>
+
+    <rcp-input-select
+        class="w-60 m-0"
+        modelName="pageSize"
+        [selectList]="pagingSizeOptions"
+        [inpValue]="paging().pageSize"
+        (onSelectChanged)="onPagingChange.emit({ page: 1, pageSize: $event })"></rcp-input-select>
+</div>
+
+<div class="page row row--no-wrap row--centered gap-10">
+    <span
+        class="btn accent"
+        [ngClass]="{ disabled: getMinCount() === 1 }"
+        (click)="onPagingChange.emit({ page: paging().page - 1, pageSize: paging().pageSize })">
+        ❮
+    </span>
+    <div class="info w-100">{{ getMinCount() }} - {{ getMaxCount() }} of {{ paging().total }}</div>
+    <span
+        class="btn accent"
+        [ngClass]="{ disabled: getMaxCount() === paging().total }"
+        (click)="onPagingChange.emit({ page: paging().page + 1, pageSize: paging().pageSize })">
+        ❯
+    </span>
+</div>

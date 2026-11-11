@@ -1,0 +1,12 @@
+{
+    "/apiLocal": {
+        "target": "https://cooking-recipes-nestjs.onrender.com",
+        "changeOrigin": true,
+        "secure": false,
+        "logLevel": "debug",
+        "cookieDomainRewrite": "localhost",
+        "pathRewrite": {
+            "^/apiLocal": ""
+        }
+    }
+}

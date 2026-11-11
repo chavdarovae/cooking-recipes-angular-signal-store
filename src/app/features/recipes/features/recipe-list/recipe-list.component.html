@@ -1,0 +1,32 @@
+<div class="container">
+    <form class="form form--filter">
+        <i class="icon icon--help fa-solid fa-magnifying-glass"></i>
+        <rcp-input-field
+            modelName="searchString"
+            inpType="text"
+            placeholder="Recipe title"
+            [isTypeAhead]="true"
+            [inpValue]="query().search ?? ''"
+            (onInpChanged)="onSearchStringChange($event)"></rcp-input-field>
+    </form>
+
+    <div class="card-container">
+        @if (authService.currUserSig()) {
+            <span
+                class="card-container__add btn accent"
+                title="Add new recipe"
+                [routerLink]="['/recipes/create-edit/add-new-entity']">
+                +
+            </span>
+        }
+        @for (recipe of recipesResSig().data; track recipe.id) {
+            <rcp-recipe-card [recipe]="recipe"></rcp-recipe-card>
+        } @empty {
+            <h5 class="row row--centered row--middle">No results found!</h5>
+        }
+    </div>
+
+    <rcp-pagination
+        [paging]="recipesResSig().metaData"
+        (onPagingChange)="onPagingChange($event)"></rcp-pagination>
+</div>

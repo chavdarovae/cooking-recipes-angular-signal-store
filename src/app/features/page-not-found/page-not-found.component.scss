@@ -1,0 +1,9 @@
+@import 'app-variables.scss';
+@import 'settings-breakpoints';
+
+:host {
+    * {
+        font-size: 30px;
+        color: $text-color-pri;
+    }
+}

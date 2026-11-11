@@ -1,0 +1,10 @@
+@import 'app-variables.scss';
+
+a {
+    text-decoration: none;
+    color: $app-accent;
+}
+
+*:focus {
+    outline: none;
+}
