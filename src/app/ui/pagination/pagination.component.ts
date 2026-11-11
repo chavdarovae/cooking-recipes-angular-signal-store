@@ -5,10 +5,9 @@ import { IMetaDataListRes, PAGINATION } from 'src/app/utils';
 
 @Component({
     selector: 'rcp-pagination',
-    standalone: true,
     templateUrl: './pagination.component.html',
     styleUrl: './pagination.component.scss',
-    imports: [NgClass, InputSelectComponent],
+    imports: [NgClass, InputSelectComponent]
 })
 export class PaginationComponent {
     paging = input.required<IMetaDataListRes>();

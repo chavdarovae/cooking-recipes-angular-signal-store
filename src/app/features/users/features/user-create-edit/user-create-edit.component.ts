@@ -26,7 +26,6 @@ type UserUserInteractionType = 'update' | 'delete' | 'create';
 
 @Component({
     selector: 'rcp-user-create-edit',
-    standalone: true,
     templateUrl: './user-create-edit.component.html',
     styleUrl: './user-create-edit.component.scss',
     imports: [
@@ -35,7 +34,7 @@ type UserUserInteractionType = 'update' | 'delete' | 'create';
         RouterModule,
         InputFieldComponent,
         InputSelectComponent,
-    ],
+    ]
 })
 export class UserCreateEditComponent implements OnInit {
     // services

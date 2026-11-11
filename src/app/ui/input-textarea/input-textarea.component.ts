@@ -21,7 +21,6 @@ import {
 
 @Component({
     selector: 'rcp-input-textarea',
-    standalone: true,
     imports: [FormsModule, TitleCasePipe],
     viewProviders: [
         {
@@ -31,7 +30,7 @@ import {
     ],
     templateUrl: './input-textarea.component.html',
     styleUrl: './input-textarea.component.scss',
-    changeDetection: ChangeDetectionStrategy.OnPush,
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class InputTextareaComponent implements AfterViewInit {
     @Input() isTypeAhead!: boolean;

@@ -10,10 +10,9 @@ import { RouterModule } from '@angular/router';
 
 @Component({
     selector: 'rcp-modal',
-    standalone: true,
     templateUrl: './modal.component.html',
     styleUrl: './modal.component.scss',
-    imports: [NgIf, RouterModule],
+    imports: [NgIf, RouterModule]
 })
 export class ModalComponent {
     @Input() entity!: string;

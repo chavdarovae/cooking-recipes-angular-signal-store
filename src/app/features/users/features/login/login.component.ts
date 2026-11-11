@@ -7,10 +7,9 @@ import { InputFieldComponent } from 'src/app/ui';
 
 @Component({
     selector: 'rcp-login',
-    standalone: true,
     imports: [CommonModule, FormsModule, RouterModule, InputFieldComponent],
     templateUrl: './login.component.html',
-    styleUrl: './login.component.scss',
+    styleUrl: './login.component.scss'
 })
 export class LoginComponent implements OnInit {
     authService = inject(AuthService);

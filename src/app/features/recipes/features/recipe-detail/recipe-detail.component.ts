@@ -23,10 +23,9 @@ type RecipeUserInteractionType = 'deleteDialog' | 'delete' | 'recommend';
 
 @Component({
     selector: 'rcp-recipe-detail',
-    standalone: true,
     templateUrl: './recipe-detail.component.html',
     styleUrl: './recipe-detail.component.scss',
-    imports: [RouterLink, ModalComponent, AsyncPipe],
+    imports: [RouterLink, ModalComponent, AsyncPipe]
 })
 export class RecipeDetailComponent implements OnInit {
     // services

@@ -7,10 +7,9 @@ import { InputFieldComponent } from 'src/app/ui';
 
 @Component({
     selector: 'rcp-register',
-    standalone: true,
     imports: [CommonModule, FormsModule, RouterModule, InputFieldComponent],
     templateUrl: './register.component.html',
-    styleUrl: './register.component.scss',
+    styleUrl: './register.component.scss'
 })
 export class RegisterComponent {
     authService = inject(AuthService);

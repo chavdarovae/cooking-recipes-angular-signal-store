@@ -22,7 +22,6 @@ type RecipeUserInteractionType = 'create' | 'update';
 
 @Component({
     selector: 'rcp-recipe-create-edit',
-    standalone: true,
     templateUrl: './recipe-create-edit.component.html',
     styleUrl: './recipe-create-edit.component.scss',
     imports: [
@@ -31,7 +30,7 @@ type RecipeUserInteractionType = 'create' | 'update';
         RouterModule,
         InputFieldComponent,
         InputTextareaComponent,
-    ],
+    ]
 })
 export class RecipeCreateEditComponent implements OnInit {
     // services

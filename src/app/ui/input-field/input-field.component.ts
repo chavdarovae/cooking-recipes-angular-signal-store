@@ -21,7 +21,6 @@ import {
 
 @Component({
     selector: 'rcp-input-field',
-    standalone: true,
     imports: [FormsModule, TitleCasePipe],
     viewProviders: [
         {
@@ -31,7 +30,7 @@ import {
     ],
     templateUrl: './input-field.component.html',
     styleUrl: './input-field.component.scss',
-    changeDetection: ChangeDetectionStrategy.OnPush,
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class InputFieldComponent implements AfterViewInit {
     @Input() isTypeAhead!: boolean;

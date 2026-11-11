@@ -12,7 +12,6 @@ import { RecipeCardComponent } from '../../ui/recipe-card/recipe-card.component'
 
 @Component({
     selector: 'rcp-recipe-list',
-    standalone: true,
     templateUrl: './recipe-list.component.html',
     styleUrl: './recipe-list.component.scss',
     imports: [
@@ -21,7 +20,7 @@ import { RecipeCardComponent } from '../../ui/recipe-card/recipe-card.component'
         PaginationComponent,
         RouterLink,
     ],
-    providers: [NgForm],
+    providers: [NgForm]
 })
 export class RecipeListComponent {
     // services

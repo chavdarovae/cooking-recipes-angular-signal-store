@@ -4,9 +4,8 @@ import { AuthService } from 'src/app/data-access';
 
 @Component({
     selector: 'rcp-logout',
-    standalone: true,
     imports: [],
-    template: '',
+    template: ''
 })
 export class LogoutComponent implements OnInit {
     authService = inject(AuthService);

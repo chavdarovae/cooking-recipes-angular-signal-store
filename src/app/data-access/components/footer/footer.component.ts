@@ -4,11 +4,10 @@ import { RouterModule } from '@angular/router';
 
 @Component({
     selector: 'rcp-footer',
-    standalone: true,
     imports: [RouterModule],
     templateUrl: './footer.component.html',
     styleUrl: './footer.component.scss',
-    changeDetection: ChangeDetectionStrategy.OnPush,
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class FooterComponent {
     loaderService = inject(LoaderService);

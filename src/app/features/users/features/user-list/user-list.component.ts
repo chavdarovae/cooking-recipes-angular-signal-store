@@ -15,7 +15,6 @@ import { PaginationService } from 'src/app/data-access';
 
 @Component({
     selector: 'rcp-user-list',
-    standalone: true,
     templateUrl: './user-list.component.html',
     styleUrl: './user-list.component.scss',
     imports: [
@@ -25,7 +24,7 @@ import { PaginationService } from 'src/app/data-access';
         PaginationComponent,
         UserCradComponent,
     ],
-    providers: [NgForm],
+    providers: [NgForm]
 })
 export class UserListComponent {
     // services

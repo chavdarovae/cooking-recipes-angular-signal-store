@@ -9,14 +9,13 @@ import { AuthService } from '../../services/auth.service';
     selector: 'rcp-header',
     templateUrl: './header.component.html',
     styleUrls: ['./header.component.scss'],
-    standalone: true,
     imports: [
         CommonModule,
         RouterModule,
         IsAuthorisedDirective,
         UpperCasePipe,
         ListFilterPipe,
-    ],
+    ]
 })
 export class HeaderComponent {
     protected authService = inject(AuthService);

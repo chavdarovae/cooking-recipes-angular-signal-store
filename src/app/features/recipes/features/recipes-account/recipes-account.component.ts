@@ -12,8 +12,6 @@ import { tap } from 'rxjs';
 
 @Component({
     selector: 'rcp-recipes-account',
-    standalone: true,
-
     templateUrl: './recipes-account.component.html',
     styleUrl: './recipes-account.component.scss',
     imports: [
@@ -21,7 +19,7 @@ import { tap } from 'rxjs';
         FormsModule,
         InputFieldComponent,
         InputSelectComponent,
-    ],
+    ]
 })
 export class RecipesAccountComponent implements OnInit {
     // services

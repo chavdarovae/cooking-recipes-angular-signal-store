@@ -5,11 +5,10 @@ import { IAccount } from 'src/app/utils';
 
 @Component({
     selector: 'rcp-user-card',
-    standalone: true,
     templateUrl: './user-card.component.html',
     styleUrl: './user-card.component.scss',
     imports: [RouterLink],
-    providers: [NgForm],
+    providers: [NgForm]
 })
 export class UserCradComponent {
     account = input.required<IAccount>();

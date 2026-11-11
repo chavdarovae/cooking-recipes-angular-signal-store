@@ -9,10 +9,9 @@ import {
 
 @Component({
     selector: 'app-root',
-    standalone: true,
     templateUrl: './app.component.html',
     styleUrl: './app.component.scss',
-    imports: [RouterOutlet, HeaderComponent, FooterComponent, AlertComponent],
+    imports: [RouterOutlet, HeaderComponent, FooterComponent, AlertComponent]
 })
 export class AppComponent implements OnInit {
     public authService = inject(AuthService);
