@@ -1,5 +1,5 @@
 {
-  "name": "cooking-recipes-angular",
+  "name": "cooking-recipes-angular-signal-store",
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
