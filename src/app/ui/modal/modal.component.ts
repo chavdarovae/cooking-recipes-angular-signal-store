@@ -11,6 +11,7 @@ import { RouterModule } from '@angular/router';
     selector: 'rcp-modal',
     templateUrl: './modal.component.html',
     styleUrl: './modal.component.scss',
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [RouterModule],
 })
 export class ModalComponent {

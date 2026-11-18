@@ -14,6 +14,7 @@ import {
     HTTP_INTERCEPTORS,
     provideHttpClient,
     withInterceptorsFromDi,
+    withXhr,
 } from '@angular/common/http';
 import { BrowserModule } from '@angular/platform-browser';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
@@ -38,8 +39,8 @@ export const appConfig: ApplicationConfig = {
             }),
         ),
         provideRouter(routes, withComponentInputBinding(), withHashLocation()),
-        provideHttpClient(),
-        provideHttpClient(withInterceptorsFromDi()),
+        provideHttpClient(withXhr()),
+        provideHttpClient(withXhr(), withInterceptorsFromDi()),
         {
             provide: HTTP_INTERCEPTORS,
             useClass: AuthInterceptor,

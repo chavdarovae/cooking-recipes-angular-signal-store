@@ -1,5 +1,12 @@
 import { AuthService, PaginationService } from 'src/app/data-access';
-import { Component, computed, effect, inject, Signal } from '@angular/core';
+import {
+    Component,
+    computed,
+    effect,
+    inject,
+    Signal,
+    ChangeDetectionStrategy,
+} from '@angular/core';
 import { InputFieldComponent, PaginationComponent } from 'src/app/ui';
 import { NgForm } from '@angular/forms';
 import { IGenericListRes } from 'src/app/utils';
@@ -20,7 +27,8 @@ import { RecipeCardComponent } from '../../ui/recipe-card/recipe-card.component'
         PaginationComponent,
         RouterLink,
     ],
-    providers: [NgForm]
+    changeDetection: ChangeDetectionStrategy.Eager,
+    providers: [NgForm],
 })
 export class RecipeListComponent {
     // services

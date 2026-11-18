@@ -1,5 +1,11 @@
 import { NgClass } from '@angular/common';
-import { Component, EventEmitter, input, Output } from '@angular/core';
+import {
+    Component,
+    EventEmitter,
+    input,
+    Output,
+    ChangeDetectionStrategy,
+} from '@angular/core';
 import { InputSelectComponent } from '../input-select/input-select.component';
 import { IMetaDataListRes, PAGINATION } from 'src/app/utils';
 
@@ -7,7 +13,8 @@ import { IMetaDataListRes, PAGINATION } from 'src/app/utils';
     selector: 'rcp-pagination',
     templateUrl: './pagination.component.html',
     styleUrl: './pagination.component.scss',
-    imports: [NgClass, InputSelectComponent]
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [NgClass, InputSelectComponent],
 })
 export class PaginationComponent {
     paging = input.required<IMetaDataListRes>();

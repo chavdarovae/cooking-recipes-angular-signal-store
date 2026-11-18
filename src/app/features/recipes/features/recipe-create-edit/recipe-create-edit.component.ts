@@ -1,5 +1,11 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject, Input, OnInit } from '@angular/core';
+import {
+    Component,
+    inject,
+    Input,
+    OnInit,
+    ChangeDetectionStrategy,
+} from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { InputFieldComponent, InputTextareaComponent } from 'src/app/ui';
@@ -24,13 +30,14 @@ type RecipeUserInteractionType = 'create' | 'update';
     selector: 'rcp-recipe-create-edit',
     templateUrl: './recipe-create-edit.component.html',
     styleUrl: './recipe-create-edit.component.scss',
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         CommonModule,
         FormsModule,
         RouterModule,
         InputFieldComponent,
         InputTextareaComponent,
-    ]
+    ],
 })
 export class RecipeCreateEditComponent implements OnInit {
     // services

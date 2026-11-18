@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, input, ChangeDetectionStrategy } from '@angular/core';
 import { NgForm } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { IAccount } from 'src/app/utils';
@@ -8,7 +8,8 @@ import { IAccount } from 'src/app/utils';
     templateUrl: './user-card.component.html',
     styleUrl: './user-card.component.scss',
     imports: [RouterLink],
-    providers: [NgForm]
+    changeDetection: ChangeDetectionStrategy.Eager,
+    providers: [NgForm],
 })
 export class UserCradComponent {
     account = input.required<IAccount>();

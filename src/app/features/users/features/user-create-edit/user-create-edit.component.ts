@@ -1,5 +1,11 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject, Input, OnInit } from '@angular/core';
+import {
+    Component,
+    inject,
+    Input,
+    OnInit,
+    ChangeDetectionStrategy,
+} from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import {
@@ -28,13 +34,14 @@ type UserUserInteractionType = 'update' | 'delete' | 'create';
     selector: 'rcp-user-create-edit',
     templateUrl: './user-create-edit.component.html',
     styleUrl: './user-create-edit.component.scss',
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         CommonModule,
         FormsModule,
         RouterModule,
         InputFieldComponent,
         InputSelectComponent,
-    ]
+    ],
 })
 export class UserCreateEditComponent implements OnInit {
     // services

@@ -62,7 +62,7 @@
             <img
                 [src]="recipe.image"
                 [alt]="recipe.title"
-                [routerLink]="['/recipes', recipe?.id]" />
+                [routerLink]="['/recipes', $safeNavigationMigration(recipe?.id)]" />
         } @empty {
             <h5 class="row row--centered row--middle">You don't have any recipes yet!</h5>
         }

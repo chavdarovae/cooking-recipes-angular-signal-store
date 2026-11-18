@@ -1,11 +1,17 @@
-import { Component, inject, OnInit } from '@angular/core';
+import {
+    Component,
+    inject,
+    OnInit,
+    ChangeDetectionStrategy,
+} from '@angular/core';
 import { Router } from '@angular/router';
 import { AuthService } from 'src/app/data-access';
 
 @Component({
     selector: 'rcp-logout',
     imports: [],
-    template: ''
+    changeDetection: ChangeDetectionStrategy.Eager,
+    template: '',
 })
 export class LogoutComponent implements OnInit {
     authService = inject(AuthService);

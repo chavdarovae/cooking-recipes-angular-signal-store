@@ -1,4 +1,9 @@
-import { Component, inject, OnInit } from '@angular/core';
+import {
+    Component,
+    inject,
+    OnInit,
+    ChangeDetectionStrategy,
+} from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { AuthService } from './data-access/services/auth.service';
 import {
@@ -11,7 +16,8 @@ import {
     selector: 'app-root',
     templateUrl: './app.component.html',
     styleUrl: './app.component.scss',
-    imports: [RouterOutlet, HeaderComponent, FooterComponent, AlertComponent]
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [RouterOutlet, HeaderComponent, FooterComponent, AlertComponent],
 })
 export class AppComponent implements OnInit {
     public authService = inject(AuthService);

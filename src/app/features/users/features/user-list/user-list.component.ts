@@ -1,4 +1,11 @@
-import { Component, computed, effect, inject, Signal } from '@angular/core';
+import {
+    Component,
+    computed,
+    effect,
+    inject,
+    Signal,
+    ChangeDetectionStrategy,
+} from '@angular/core';
 import { AuthService } from 'src/app/data-access/services/auth.service';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import {
@@ -24,7 +31,8 @@ import { PaginationService } from 'src/app/data-access';
         PaginationComponent,
         UserCradComponent,
     ],
-    providers: [NgForm]
+    changeDetection: ChangeDetectionStrategy.Eager,
+    providers: [NgForm],
 })
 export class UserListComponent {
     // services

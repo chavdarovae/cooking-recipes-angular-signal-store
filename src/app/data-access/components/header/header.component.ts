@@ -1,5 +1,5 @@
 import { CommonModule, UpperCasePipe } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { IsAuthorisedDirective } from '../../directives/auth.directive';
 import { IAppMenuItem, ListFilterPipe, MENU_ITEMS } from 'src/app/utils';
@@ -9,13 +9,14 @@ import { AuthService } from '../../services/auth.service';
     selector: 'rcp-header',
     templateUrl: './header.component.html',
     styleUrls: ['./header.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         CommonModule,
         RouterModule,
         IsAuthorisedDirective,
         UpperCasePipe,
         ListFilterPipe,
-    ]
+    ],
 })
 export class HeaderComponent {
     protected authService = inject(AuthService);

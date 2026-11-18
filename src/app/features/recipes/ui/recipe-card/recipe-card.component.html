@@ -10,7 +10,7 @@
 
     <button
         class="accent mt-10"
-        [routerLink]="['/recipes', recipe()?.id]"
+        [routerLink]="['/recipes', $safeNavigationMigration(recipe()?.id)]"
         routerLinkActive="router-link-active">
         Read More
     </button>

@@ -7,7 +7,7 @@
                 <div class="recipe__block">
                     <div
                         class="likes"
-                        [title]="selectedRecipeSig()?.recommendList?.length + 'other users liked this recipe'">
+                        [title]="$safeNavigationMigration(selectedRecipeSig()?.recommendList?.length) + 'other users liked this recipe'">
                         <span>{{ selectedRecipeSig()?.recommendList?.length }}</span>
                         <i class="icon icon--help fa-solid fa-heart"></i>
                     </div>
@@ -46,7 +46,7 @@
                             </button>
                             <button
                                 class="accent"
-                                [routerLink]="['/recipes/create-edit/' + selectedRecipeSig()?.id]"
+                                [routerLink]="['/recipes/create-edit/' + $safeNavigationMigration(selectedRecipeSig()?.id)]"
                                 [state]="{ recipe: selectedRecipeSig() }">
                                 Edit
                             </button>

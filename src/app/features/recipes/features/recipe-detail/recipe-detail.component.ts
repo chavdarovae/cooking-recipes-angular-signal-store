@@ -1,5 +1,12 @@
 import { AsyncPipe } from '@angular/common';
-import { Component, inject, Input, OnInit, Signal } from '@angular/core';
+import {
+    Component,
+    inject,
+    Input,
+    OnInit,
+    Signal,
+    ChangeDetectionStrategy,
+} from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { ModalComponent } from 'src/app/ui';
 import { AlertService, PaginationService } from 'src/app/data-access';
@@ -25,7 +32,8 @@ type RecipeUserInteractionType = 'deleteDialog' | 'delete' | 'recommend';
     selector: 'rcp-recipe-detail',
     templateUrl: './recipe-detail.component.html',
     styleUrl: './recipe-detail.component.scss',
-    imports: [RouterLink, ModalComponent, AsyncPipe]
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [RouterLink, ModalComponent, AsyncPipe],
 })
 export class RecipeDetailComponent implements OnInit {
     // services

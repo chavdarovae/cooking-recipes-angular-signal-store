@@ -1,4 +1,10 @@
-import { Component, inject, OnInit, Signal } from '@angular/core';
+import {
+    Component,
+    inject,
+    OnInit,
+    Signal,
+    ChangeDetectionStrategy,
+} from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { AuthService } from 'src/app/data-access';
 import { IGenericListRes, UserRolesEnum } from 'src/app/utils';
@@ -14,12 +20,13 @@ import { tap } from 'rxjs';
     selector: 'rcp-recipes-account',
     templateUrl: './recipes-account.component.html',
     styleUrl: './recipes-account.component.scss',
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [
         RouterLink,
         FormsModule,
         InputFieldComponent,
         InputSelectComponent,
-    ]
+    ],
 })
 export class RecipesAccountComponent implements OnInit {
     // services
