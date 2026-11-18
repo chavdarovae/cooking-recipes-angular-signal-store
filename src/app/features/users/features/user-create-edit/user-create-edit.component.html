@@ -66,9 +66,11 @@
     #hintRef
     let-field="field"
     let-fieldName="fieldName">
-    <div
-        *ngIf="field.invalid && !field.pristine"
-        class="form__hint">
-        <ng-container *ngIf="field?.errors?.['required']">{{ fieldName }} is required field</ng-container>
-    </div>
+    @if (field.invalid && !field.pristine) {
+        <div class="form__hint">
+            @if (field?.errors?.['required']) {
+                {{ fieldName }} is required field
+            }
+        </div>
+    }
 </ng-template>

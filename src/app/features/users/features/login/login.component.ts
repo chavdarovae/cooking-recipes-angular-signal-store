@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import { Component, inject, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
@@ -7,9 +6,9 @@ import { InputFieldComponent } from 'src/app/ui';
 
 @Component({
     selector: 'rcp-login',
-    imports: [CommonModule, FormsModule, RouterModule, InputFieldComponent],
+    imports: [FormsModule, RouterModule, InputFieldComponent],
     templateUrl: './login.component.html',
-    styleUrl: './login.component.scss'
+    styleUrl: './login.component.scss',
 })
 export class LoginComponent implements OnInit {
     authService = inject(AuthService);

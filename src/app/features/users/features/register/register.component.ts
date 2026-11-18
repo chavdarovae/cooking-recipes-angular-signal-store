@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
@@ -7,9 +6,9 @@ import { InputFieldComponent } from 'src/app/ui';
 
 @Component({
     selector: 'rcp-register',
-    imports: [CommonModule, FormsModule, RouterModule, InputFieldComponent],
+    imports: [FormsModule, RouterModule, InputFieldComponent],
     templateUrl: './register.component.html',
-    styleUrl: './register.component.scss'
+    styleUrl: './register.component.scss',
 })
 export class RegisterComponent {
     authService = inject(AuthService);

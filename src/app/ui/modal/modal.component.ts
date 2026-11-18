@@ -1,4 +1,3 @@
-import { NgForOf, NgIf } from '@angular/common';
 import {
     ChangeDetectionStrategy,
     Component,
@@ -12,7 +11,7 @@ import { RouterModule } from '@angular/router';
     selector: 'rcp-modal',
     templateUrl: './modal.component.html',
     styleUrl: './modal.component.scss',
-    imports: [NgIf, RouterModule]
+    imports: [RouterModule],
 })
 export class ModalComponent {
     @Input() entity!: string;
