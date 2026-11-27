@@ -1,38 +1,38 @@
 /* You can add global styles to this file, and also import other style files */
-@import './styles/_app-variables.scss';
+@use './styles/_app-variables.scss' as *;
 
-@import './styles/settings/_settings-keyframes.scss';
-@import './styles/settings/_settings-breakpoints.scss';
+@use './styles/settings/_settings-keyframes.scss' as *;
+@use './styles/settings/_settings-breakpoints.scss' as *;
 
-@import './styles/generic/_generic-normalize.scss';
-@import './styles/generic/_generic-fonts.scss';
+@use './styles/generic/_generic-normalize.scss' as *;
+@use './styles/generic/_generic-fonts.scss' as *;
 
-@import './styles/elements/_elements-body.scss';
-@import './styles/elements/_elements-paragraphs.scss';
-@import './styles/elements/_elements-headings.scss';
-@import './styles/elements/_elements-lists.scss';
-@import './styles/elements/_elements-list-items.scss';
-@import './styles/elements/_elements-images.scss';
-@import './styles/elements/_elements-buttons.scss';
-@import './styles/elements/_elements-links.scss';
-@import './styles/elements/_elements-placeholder.scss';
-@import './styles/elements/_elements-popover.scss';
+@use './styles/elements/_elements-body.scss' as *;
+@use './styles/elements/_elements-paragraphs.scss' as *;
+@use './styles/elements/_elements-headings.scss' as *;
+@use './styles/elements/_elements-lists.scss' as *;
+@use './styles/elements/_elements-list-items.scss' as *;
+@use './styles/elements/_elements-images.scss' as *;
+@use './styles/elements/_elements-buttons.scss' as *;
+@use './styles/elements/_elements-links.scss' as *;
+@use './styles/elements/_elements-placeholder.scss' as *;
+@use './styles/elements/_elements-popover.scss' as *;
 
-@import './styles/objects/_objects-containers.scss';
-@import './styles/objects/_objects-row.scss';
-@import './styles/objects/_objects-col.scss';
-@import './styles/objects/_objects-icons-custom.scss';
+@use './styles/objects/_objects-containers.scss' as *;
+@use './styles/objects/_objects-row.scss' as *;
+@use './styles/objects/_objects-col.scss' as *;
+@use './styles/objects/_objects-icons-custom.scss' as *;
 
-@import './styles/components/_components-form.scss';
-@import './styles/components/components-loader';
+@use './styles/components/_components-form.scss' as *;
+@use './styles/components/components-loader' as *;
 
-@import './styles/utilities/_utilities-bold.scss';
-@import './styles/utilities/_utilities-text-overflow.scss';
-@import './styles/utilities/_utilities-hidden.scss';
-@import './styles/utilities/_utilities-animations.scss';
-@import './styles/utilities/_utilities-margin-und-paddigns.scss';
-@import './styles/utilities/_utilities-mobile-only.scss';
-@import './styles/utilities/_utilities-tablet-only.scss';
-@import './styles/utilities/_utilities-misc.scss';
-@import './styles/utilities/_utilities-width.scss';
-@import './styles/utilities/_utilities-flex-gap.scss';
+@use './styles/utilities/_utilities-bold.scss' as *;
+@use './styles/utilities/_utilities-text-overflow.scss' as *;
+@use './styles/utilities/_utilities-hidden.scss' as *;
+@use './styles/utilities/_utilities-animations.scss' as *;
+@use './styles/utilities/_utilities-margin-und-paddigns.scss' as *;
+@use './styles/utilities/_utilities-mobile-only.scss' as *;
+@use './styles/utilities/_utilities-tablet-only.scss' as *;
+@use './styles/utilities/_utilities-misc.scss' as *;
+@use './styles/utilities/_utilities-width.scss' as *;
+@use './styles/utilities/_utilities-flex-gap.scss' as *;

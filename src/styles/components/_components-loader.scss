@@ -1,4 +1,4 @@
-@import '../_app-variables.scss';
+@use '../app-variables' as *;
 
 .loader,
 .loader:before,
@@ -42,21 +42,26 @@
 }
 
 @-webkit-keyframes load7 {
+
     0%,
     80%,
     100% {
         box-shadow: 0 9px 0 -1.3em;
     }
+
     40% {
         box-shadow: 0 9px 0 0;
     }
 }
+
 @keyframes load7 {
+
     0%,
     80%,
     100% {
         box-shadow: 0 9px 0 -1.3em;
     }
+
     40% {
         box-shadow: 0 9px 0 0;
     }

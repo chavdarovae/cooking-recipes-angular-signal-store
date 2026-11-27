@@ -1,5 +1,5 @@
-@import '../_app-variables.scss';
-@import '../settings/settings-breakpoints';
+@use '../app-variables' as *;
+@use '../settings/settings-breakpoints' as *;
 
 html,
 body {

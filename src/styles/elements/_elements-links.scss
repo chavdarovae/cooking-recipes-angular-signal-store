@@ -1,4 +1,4 @@
-@import 'app-variables.scss';
+@use 'app-variables' as *;
 
 a {
     text-decoration: none;

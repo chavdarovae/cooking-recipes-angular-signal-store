@@ -1,5 +1,5 @@
-@import 'app-variables.scss';
-@import 'settings-breakpoints';
+@use 'app-variables' as *;
+@use 'settings-breakpoints' as *;
 
 :host {
     * {

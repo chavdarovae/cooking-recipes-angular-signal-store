@@ -1,4 +1,4 @@
-@import '../settings/settings-breakpoints';
+@use '../settings/settings-breakpoints' as *;
 
 .show-on-mobile {
     display: flex !important;
@@ -10,6 +10,7 @@
 
 .hide-on-mobile {
     display: none !important;
+
     @include tablet-portrait {
         display: flex !important;
     }

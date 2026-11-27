@@ -1,4 +1,4 @@
-@import '../settings/settings-breakpoints.scss';
+@use '../settings/settings-breakpoints' as *;
 
 @for $i from 0 through 10 {
     .flex-gap-#{5*$i} {
@@ -20,6 +20,7 @@
     @include desktop-normal {
         gap: 40px;
     }
+
     @include desktop-large {
         gap: 30px;
     }

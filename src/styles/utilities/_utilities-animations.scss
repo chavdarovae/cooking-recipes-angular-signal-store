@@ -1,4 +1,4 @@
-@import 'app-variables';
+@use 'app-variables' as *;
 
 .app {
     $width: 100vw;
@@ -9,7 +9,7 @@
     display: flex;
     flex-flow: column nowrap;
 
-    & > * {
+    &>* {
         width: $width;
     }
 
@@ -18,8 +18,7 @@
         z-index: 20;
     }
 
-    &__main {
-    }
+    &__main {}
 
     &__footer {
         margin-top: auto;

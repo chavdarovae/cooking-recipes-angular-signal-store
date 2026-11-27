@@ -1,5 +1,5 @@
-@import 'app-variables';
-@import 'settings-breakpoints';
+@use 'app-variables' as *;
+@use 'settings-breakpoints' as *;
 
 .carousel {
     $button-size: 6vmin;

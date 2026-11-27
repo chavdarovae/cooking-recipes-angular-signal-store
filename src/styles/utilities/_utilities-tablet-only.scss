@@ -1,3 +1,5 @@
+@use '../settings/settings-breakpoints' as *;
+
 .show-on-tablet {
     display: flex !important;
 

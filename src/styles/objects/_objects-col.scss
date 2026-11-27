@@ -1,4 +1,4 @@
-@import '../_app-variables.scss';
+@use '../app-variables' as *;
 
 .col {
     height: 100%;
