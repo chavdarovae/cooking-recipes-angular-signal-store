@@ -1,7 +1,7 @@
 import { Component, input, ChangeDetectionStrategy } from '@angular/core';
 import { NgForm } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { IAccount } from 'src/app/utils';
+import { IAccount } from '@app/utils';
 
 @Component({
     selector: 'rcp-user-card',

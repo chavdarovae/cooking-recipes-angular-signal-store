@@ -2,15 +2,15 @@ import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { filter, Observable, shareReplay, Subject, switchMap } from 'rxjs';
-import { environment } from 'src/environments/environment';
 import { IRecipeRes } from '../utils/recipe.interface';
-import { IGenericListRes, IMetaDataListRes } from 'src/app/utils';
+import { IGenericListRes, IMetaDataListRes } from '@app/utils';
 import {
     RecipeCreateItem,
     RecipeUpdateItem,
     RecipeQuery,
 } from '../utils/recipe.models';
-import { PaginationService } from 'src/app/data-access';
+import { PaginationService } from '@app/data-access';
+import { environment } from '../../../../environments/environment.prod';
 
 @Injectable({
     providedIn: 'root',

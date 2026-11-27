@@ -8,9 +8,9 @@ import {
     ChangeDetectionStrategy,
 } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { ModalComponent } from 'src/app/ui';
-import { AlertService, PaginationService } from 'src/app/data-access';
-import { AuthService } from 'src/app/data-access/services/auth.service';
+import { ModalComponent } from '@app/ui';
+import { AlertService, PaginationService } from '@app/data-access';
+import { AuthService } from '@app/data-access/services/auth.service';
 import {
     catchError,
     distinctUntilChanged,

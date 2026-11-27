@@ -18,10 +18,10 @@ import {
     tap,
 } from 'rxjs';
 import { HttpErrorResponse } from '@angular/common/http';
-import { InputFieldComponent, InputSelectComponent } from 'src/app/ui';
-import { AuthService } from 'src/app/data-access/services/auth.service';
-import { IUserRes, UserRolesEnum } from 'src/app/utils';
-import { AlertService, PaginationService } from 'src/app/data-access';
+import { InputFieldComponent, InputSelectComponent } from '@app/ui';
+import { AuthService } from '@app/data-access/services/auth.service';
+import { IUserRes, UserRolesEnum } from '@app/utils';
+import { AlertService, PaginationService } from '@app/data-access';
 import {
     UserCreateItem,
     UserQuery,

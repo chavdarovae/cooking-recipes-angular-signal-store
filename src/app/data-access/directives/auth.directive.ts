@@ -6,7 +6,7 @@ import {
     Renderer2,
     inject,
 } from '@angular/core';
-import { UserRolesEnum } from 'src/app/utils';
+import { UserRolesEnum } from '@app/utils';
 
 @Directive({
     selector: '[appIsAuthorised]',

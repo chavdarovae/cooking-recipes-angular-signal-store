@@ -6,14 +6,14 @@ import {
     ChangeDetectionStrategy,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { AuthService } from 'src/app/data-access';
-import { IGenericListRes, UserRolesEnum } from 'src/app/utils';
+import { AuthService } from '@app/data-access';
+import { IGenericListRes, UserRolesEnum } from '@app/utils';
 import { RecipeService } from '../../data-access/recipe.service';
 import { IRecipeRes } from '../../utils/recipe.interface';
 import { RecipeQuery } from '../../utils/recipe.models';
 import { FormsModule } from '@angular/forms';
-import { InputFieldComponent, InputSelectComponent } from 'src/app/ui';
-import { UserUpdateItem } from 'src/app/features/users/utils/user.models';
+import { InputFieldComponent, InputSelectComponent } from '@app/ui';
+import { UserUpdateItem } from '@app/features/users/utils/user.models';
 import { tap } from 'rxjs';
 
 @Component({

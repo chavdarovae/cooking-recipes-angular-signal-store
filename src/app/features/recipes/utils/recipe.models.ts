@@ -1,4 +1,4 @@
-import { MetaDataReqModel } from 'src/app/utils/models/generic.models';
+import { MetaDataReqModel } from '@app/utils/models/generic.models';
 import {
     IRecipeRes,
     RecipeCreateType,

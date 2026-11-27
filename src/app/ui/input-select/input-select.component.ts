@@ -7,7 +7,7 @@ import {
     Output,
 } from '@angular/core';
 import { ControlContainer, FormsModule, NgForm } from '@angular/forms';
-import { EnumToListPipe } from 'src/app/utils';
+import { EnumToListPipe } from '@app/utils';
 
 @Component({
     selector: 'rcp-input-select',
@@ -20,7 +20,7 @@ import { EnumToListPipe } from 'src/app/utils';
     ],
     templateUrl: './input-select.component.html',
     styleUrl: './input-select.component.scss',
-    changeDetection: ChangeDetectionStrategy.OnPush
+    changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class InputSelectComponent<T> {
     @Input() inpValue!: undefined | T;

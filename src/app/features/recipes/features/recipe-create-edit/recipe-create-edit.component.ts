@@ -8,8 +8,8 @@ import {
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
-import { InputFieldComponent, InputTextareaComponent } from 'src/app/ui';
-import { AlertService, PaginationService } from 'src/app/data-access';
+import { InputFieldComponent, InputTextareaComponent } from '@app/ui';
+import { AlertService, PaginationService } from '@app/data-access';
 import {
     catchError,
     distinctUntilChanged,

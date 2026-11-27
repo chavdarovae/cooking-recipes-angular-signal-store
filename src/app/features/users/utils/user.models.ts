@@ -3,8 +3,8 @@ import {
     UserCreateType,
     UserRolesEnum,
     UserUpdateType,
-} from 'src/app/utils';
-import { MetaDataReqModel } from 'src/app/utils/models/generic.models';
+} from '@app/utils';
+import { MetaDataReqModel } from '@app/utils/models/generic.models';
 
 export interface IUserWithPassword extends IUserRes {
     password?: string; // new property

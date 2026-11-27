@@ -3,13 +3,13 @@ import { computed, inject, Injectable, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { first, Observable, shareReplay, Subject, switchMap, tap } from 'rxjs';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { IAccount, IGenericListRes, IMetaDataListRes } from 'src/app/utils';
-import { environment } from 'src/environments/environment';
+import { IAccount, IGenericListRes, IMetaDataListRes } from '@app/utils';
+import { environment } from '@app/environments/environment';
 import {
     UserCreateItem,
     UserQuery,
     UserUpdateItem,
-} from 'src/app/features/users/utils/user.models';
+} from '@app/features/users/utils/user.models';
 import { PaginationService } from '../util-services/pagination.service';
 
 @Injectable({

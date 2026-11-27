@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { AuthGuard } from 'src/app/data-access';
+import { AuthGuard } from '@app/data-access';
 
 export const USER_ROUTES: Routes = [
     {
@@ -33,9 +33,9 @@ export const USER_ROUTES: Routes = [
     {
         path: 'crate-edit/:id',
         loadComponent: () =>
-            import(
-                './features/user-create-edit/user-create-edit.component'
-            ).then((c) => c.UserCreateEditComponent),
+            import('./features/user-create-edit/user-create-edit.component').then(
+                (c) => c.UserCreateEditComponent,
+            ),
         canActivate: [AuthGuard],
     },
 ];

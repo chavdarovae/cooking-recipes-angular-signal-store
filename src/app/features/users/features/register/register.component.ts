@@ -1,8 +1,8 @@
 import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
-import { AuthService } from 'src/app/data-access';
-import { InputFieldComponent } from 'src/app/ui';
+import { AuthService } from '@app/data-access';
+import { InputFieldComponent } from '@app/ui';
 
 @Component({
     selector: 'rcp-register',

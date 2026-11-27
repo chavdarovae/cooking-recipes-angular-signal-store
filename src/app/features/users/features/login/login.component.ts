@@ -6,8 +6,8 @@ import {
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
-import { AuthService } from 'src/app/data-access/services/auth.service';
-import { InputFieldComponent } from 'src/app/ui';
+import { AuthService } from '@app/data-access/services/auth.service';
+import { InputFieldComponent } from '@app/ui';
 
 @Component({
     selector: 'rcp-login',

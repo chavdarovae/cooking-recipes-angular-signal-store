@@ -6,19 +6,19 @@ import {
     Signal,
     ChangeDetectionStrategy,
 } from '@angular/core';
-import { AuthService } from 'src/app/data-access/services/auth.service';
+import { AuthService } from '@app/data-access/services/auth.service';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import {
     InputFieldComponent,
     InputSelectComponent,
     PaginationComponent,
-} from 'src/app/ui';
+} from '@app/ui';
 import { NgForm } from '@angular/forms';
-import { IAccount, IGenericListRes, UserRolesEnum } from 'src/app/utils';
+import { IAccount, IGenericListRes, UserRolesEnum } from '@app/utils';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { UserCradComponent } from '../../ui/user-card/user-card.component';
 import { UserQuery } from '../../utils/user.models';
-import { PaginationService } from 'src/app/data-access';
+import { PaginationService } from '@app/data-access';
 
 @Component({
     selector: 'rcp-user-list',

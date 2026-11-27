@@ -6,7 +6,7 @@ import {
     Signal,
     WritableSignal,
 } from '@angular/core';
-import { MetaDataReqModel } from 'src/app/utils/models/generic.models';
+import { MetaDataReqModel } from '@app/utils/models/generic.models';
 
 @Injectable({
     providedIn: 'root',

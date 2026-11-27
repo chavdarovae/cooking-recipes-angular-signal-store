@@ -1,4 +1,4 @@
-import { AuthService, PaginationService } from 'src/app/data-access';
+import { AuthService, PaginationService } from '@app/data-access';
 import {
     Component,
     computed,
@@ -7,9 +7,9 @@ import {
     Signal,
     ChangeDetectionStrategy,
 } from '@angular/core';
-import { InputFieldComponent, PaginationComponent } from 'src/app/ui';
+import { InputFieldComponent, PaginationComponent } from '@app/ui';
 import { NgForm } from '@angular/forms';
-import { IGenericListRes } from 'src/app/utils';
+import { IGenericListRes } from '@app/utils';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { RecipeService } from '../../data-access/recipe.service';
 import { IRecipeRes } from '../../utils/recipe.interface';

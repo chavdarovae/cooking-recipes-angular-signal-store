@@ -2,7 +2,7 @@ import { CommonModule, UpperCasePipe } from '@angular/common';
 import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { IsAuthorisedDirective } from '../../directives/auth.directive';
-import { IAppMenuItem, ListFilterPipe, MENU_ITEMS } from 'src/app/utils';
+import { IAppMenuItem, ListFilterPipe, MENU_ITEMS } from '@app/utils';
 import { AuthService } from '../../services/auth.service';
 
 @Component({

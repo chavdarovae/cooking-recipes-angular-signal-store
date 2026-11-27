@@ -7,7 +7,7 @@ import {
     ChangeDetectionStrategy,
 } from '@angular/core';
 import { InputSelectComponent } from '../input-select/input-select.component';
-import { IMetaDataListRes, PAGINATION } from 'src/app/utils';
+import { IMetaDataListRes, PAGINATION } from '@app/utils';
 
 @Component({
     selector: 'rcp-pagination',

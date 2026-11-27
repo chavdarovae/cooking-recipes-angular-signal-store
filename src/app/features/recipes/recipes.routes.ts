@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { AuthGuard } from 'src/app/data-access';
+import { AuthGuard } from '@app/data-access';
 
 export const RECIPE_ROUTES: Routes = [
     {
@@ -21,9 +21,9 @@ export const RECIPE_ROUTES: Routes = [
     {
         path: 'create-edit/:id',
         loadComponent: () =>
-            import(
-                './features/recipe-create-edit/recipe-create-edit.component'
-            ).then((m) => m.RecipeCreateEditComponent),
+            import('./features/recipe-create-edit/recipe-create-edit.component').then(
+                (m) => m.RecipeCreateEditComponent,
+            ),
         canActivate: [AuthGuard],
     },
     {
