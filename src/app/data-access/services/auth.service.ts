@@ -4,13 +4,13 @@ import { Router } from '@angular/router';
 import { first, Observable, shareReplay, Subject, switchMap, tap } from 'rxjs';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { IAccount, IGenericListRes, IMetaDataListRes } from '@app/utils';
-import { environment } from '@app/environments/environment';
 import {
     UserCreateItem,
     UserQuery,
     UserUpdateItem,
 } from '@app/features/users/utils/user.models';
 import { PaginationService } from '../util-services/pagination.service';
+import { environment } from '../../../environments/environment.prod';
 
 @Injectable({
     providedIn: 'root',
