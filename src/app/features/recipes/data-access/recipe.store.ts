@@ -14,7 +14,7 @@ import { ActivatedRoute, ParamMap } from '@angular/router';
 import { RecipeService } from './recipe.service';
 import { PaginationService } from '@app/data-access';
 import { toObservable } from '@angular/core/rxjs-interop';
-import { switchMap, tap } from 'rxjs';
+import { catchError, EMPTY, switchMap, tap } from 'rxjs';
 
 export const RecipeListStore = signalStore(
     withState<RecipesStateInterface>({
@@ -58,6 +58,13 @@ export const RecipeListStore = signalStore(
                         isLoading: false,
                     }),
                 ),
+                catchError((err) => {
+                    patchState(store, {
+                        error: err,
+                        isLoading: false,
+                    });
+                    return EMPTY;
+                }),
             ),
             activatedRoute$: route.queryParamMap.pipe(
                 tap((queryParams) => patchState(store, { queryParams })),
