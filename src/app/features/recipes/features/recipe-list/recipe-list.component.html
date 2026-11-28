@@ -6,7 +6,7 @@
             inpType="text"
             placeholder="Recipe title"
             [isTypeAhead]="true"
-            [inpValue]="query().search ?? ''"
+            [inpValue]="store.query().search ?? ''"
             (onInpChanged)="onSearchStringChange($event)"></rcp-input-field>
     </form>
 
@@ -19,14 +19,18 @@
                 +
             </span>
         }
-        @for (recipe of recipesResSig().data; track recipe.id) {
-            <rcp-recipe-card [recipe]="recipe"></rcp-recipe-card>
-        } @empty {
-            <h5 class="row row--centered row--middle">No results found!</h5>
+        @if (store.isLoading()) {
+            <div class="loader"></div>
+        } @else {
+            @for (recipe of store.recipeRes().data; track recipe.id) {
+                <rcp-recipe-card [recipe]="recipe"></rcp-recipe-card>
+            } @empty {
+                <h5 class="row row--centered row--middle">No results found!</h5>
+            }
         }
     </div>
 
     <rcp-pagination
-        [paging]="recipesResSig().metaData"
+        [paging]="store.recipeRes().metaData"
         (onPagingChange)="onPagingChange($event)"></rcp-pagination>
 </div>

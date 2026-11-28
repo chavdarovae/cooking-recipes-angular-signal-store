@@ -24,8 +24,9 @@ export class RecipeService {
 
     // service state recipe list
     private relaodRecipesSubj: Subject<RecipeQuery> = new Subject();
-    private recipes$: Observable<IGenericListRes<IRecipeRes>> =
-        this.relaodRecipesSubj.asObservable().pipe(
+    recipes$: Observable<IGenericListRes<IRecipeRes>> = this.relaodRecipesSubj
+        .asObservable()
+        .pipe(
             switchMap((query: RecipeQuery) => {
                 const params =
                     this.paginationService.transformQueryIntoParams<RecipeQuery>(
@@ -64,6 +65,15 @@ export class RecipeService {
 
     selectRecipe(id: string) {
         this.selectedRecipeSubj.next(id);
+    }
+
+    getAll(query: RecipeQuery): Observable<IGenericListRes<IRecipeRes>> {
+        const params =
+            this.paginationService.transformQueryIntoParams<RecipeQuery>(query);
+
+        return this.http.get<IGenericListRes<IRecipeRes>>(this.accountApi, {
+            params,
+        });
     }
 
     create(newRecipe: RecipeCreateItem): Observable<IRecipeRes> {
