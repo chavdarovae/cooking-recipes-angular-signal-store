@@ -19,7 +19,6 @@ import {
 } from 'rxjs';
 import { HttpErrorResponse } from '@angular/common/http';
 import { InputFieldComponent, InputSelectComponent } from '@app/ui';
-import { AuthService } from '@app/data-access/services/auth.service';
 import { IUserRes, UserRolesEnum } from '@app/utils';
 import { AlertService, PaginationService } from '@app/data-access';
 import {
@@ -27,6 +26,7 @@ import {
     UserQuery,
     UserUpdateItem,
 } from '../../utils/user.models';
+import { UserService } from '../../data-access/user.service';
 
 type UserUserInteractionType = 'update' | 'delete' | 'create';
 
@@ -34,7 +34,7 @@ type UserUserInteractionType = 'update' | 'delete' | 'create';
     selector: 'rcp-user-create-edit',
     templateUrl: './user-create-edit.component.html',
     styleUrl: './user-create-edit.component.scss',
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         FormsModule,
@@ -45,7 +45,7 @@ type UserUserInteractionType = 'update' | 'delete' | 'create';
 })
 export class UserCreateEditComponent implements OnInit {
     // services
-    private userService = inject(AuthService);
+    private userService = inject(UserService);
     private alertService = inject(AlertService);
     private router = inject(Router);
     paginationService = inject(PaginationService<UserQuery>);

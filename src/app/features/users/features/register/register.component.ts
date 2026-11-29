@@ -1,7 +1,7 @@
 import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
-import { AuthService } from '@app/data-access';
+import { AuthStore } from '@app/data-access/store/auth.store';
 import { InputFieldComponent } from '@app/ui';
 
 @Component({
@@ -12,7 +12,7 @@ import { InputFieldComponent } from '@app/ui';
     styleUrl: './register.component.scss',
 })
 export class RegisterComponent {
-    authService = inject(AuthService);
+    private authStore = inject(AuthStore);
 
     model: any = {
         username: '',
@@ -26,6 +26,6 @@ export class RegisterComponent {
         // if (!this.model.email || !this.model.password|| !this.model.username) {
         // 	return;
         // }
-        this.authService.register(this.model).subscribe();
+        this.authStore.register(this.model);
     }
 }

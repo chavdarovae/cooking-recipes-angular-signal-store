@@ -10,7 +10,6 @@ import {
 import { Router, RouterLink } from '@angular/router';
 import { ModalComponent } from '@app/ui';
 import { AlertService, PaginationService } from '@app/data-access';
-import { AuthService } from '@app/data-access/services/auth.service';
 import {
     catchError,
     distinctUntilChanged,
@@ -25,6 +24,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { RecipeService } from '../../data-access/recipe.service';
 import { IRecipeRes } from '../../utils/recipe.interface';
 import { RecipeQuery } from '../../utils/recipe.models';
+import { AuthStore } from '@app/data-access/store/auth.store';
 
 type RecipeUserInteractionType = 'deleteDialog' | 'delete' | 'recommend';
 
@@ -40,7 +40,7 @@ export class RecipeDetailComponent implements OnInit {
     private recipeService = inject(RecipeService);
     private alertService = inject(AlertService);
     private router = inject(Router);
-    public authService = inject(AuthService);
+    protected authStore = inject(AuthStore);
     paginationService = inject(PaginationService<RecipeQuery>);
 
     // imlicit input from routing
@@ -72,7 +72,7 @@ export class RecipeDetailComponent implements OnInit {
 
     isAlreadyRecommendedByCurrUser(): boolean {
         const recipe = this.selectedRecipeSig();
-        const currUserId = this.authService.currUserSig()?.id;
+        const currUserId = this.authStore.currUser()?.id;
 
         if (!recipe?.recommendList || !currUserId) {
             return false;

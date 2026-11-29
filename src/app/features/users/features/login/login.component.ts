@@ -6,19 +6,19 @@ import {
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
-import { AuthService } from '@app/data-access/services/auth.service';
+import { AuthStore } from '@app/data-access/store/auth.store';
 import { InputFieldComponent } from '@app/ui';
 
 @Component({
     selector: 'rcp-login',
     imports: [FormsModule, RouterModule, InputFieldComponent],
     templateUrl: './login.component.html',
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     styleUrl: './login.component.scss',
 })
 export class LoginComponent implements OnInit {
-    authService = inject(AuthService);
     router = inject(Router);
+    protected authStore = inject(AuthStore);
 
     model: any = {
         email: '',
@@ -26,7 +26,7 @@ export class LoginComponent implements OnInit {
     };
 
     ngOnInit(): void {
-        if (this.authService.currUserSig()) {
+        if (this.authStore.currUser()) {
             this.router.navigateByUrl('/');
         }
     }
@@ -35,6 +35,6 @@ export class LoginComponent implements OnInit {
         if (!this.model.email || !this.model.password) {
             return;
         }
-        this.authService.login(this.model).subscribe();
+        this.authStore.login(this.model);
     }
 }

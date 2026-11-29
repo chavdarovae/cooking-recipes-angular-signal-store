@@ -11,7 +11,7 @@
     </form>
 
     <div class="card-container">
-        @if (authService.currUserSig()) {
+        @if (authStore.currUser()) {
             <span
                 class="card-container__add btn accent"
                 title="Add new recipe"

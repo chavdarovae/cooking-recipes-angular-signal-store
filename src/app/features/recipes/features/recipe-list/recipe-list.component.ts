@@ -1,4 +1,3 @@
-import { AuthService } from '@app/data-access';
 import {
     Component,
     inject,
@@ -9,7 +8,8 @@ import { InputFieldComponent, PaginationComponent } from '@app/ui';
 import { NgForm } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { RecipeCardComponent } from '../../ui/recipe-card/recipe-card.component';
-import { RecipeListStore } from '../../data-access/recipe.store';
+import { RecipeListStore } from './recipe-list.store';
+import { AuthStore } from '@app/data-access/store/auth.store';
 
 @Component({
     selector: 'rcp-recipe-list',
@@ -26,7 +26,7 @@ import { RecipeListStore } from '../../data-access/recipe.store';
 })
 export class RecipeListComponent implements OnInit {
     // services
-    protected authService = inject(AuthService);
+    protected authStore = inject(AuthStore);
     private router = inject(Router);
     private store = inject(RecipeListStore);
 

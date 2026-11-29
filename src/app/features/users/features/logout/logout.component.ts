@@ -5,19 +5,19 @@ import {
     ChangeDetectionStrategy,
 } from '@angular/core';
 import { Router } from '@angular/router';
-import { AuthService } from '@app/data-access';
+import { AuthStore } from '@app/data-access/store/auth.store';
 
 @Component({
     selector: 'rcp-logout',
     imports: [],
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     template: '',
 })
 export class LogoutComponent implements OnInit {
-    authService = inject(AuthService);
+    authStore = inject(AuthStore);
     router = inject(Router);
 
     ngOnInit(): void {
-        this.authService.logout().subscribe();
+        this.authStore.logout();
     }
 }

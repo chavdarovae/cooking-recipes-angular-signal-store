@@ -1,18 +1,18 @@
 import { inject, Injectable } from '@angular/core';
 import { CanActivate, Router } from '@angular/router';
-import { AuthService } from '../services/auth.service';
 import { AlertService } from '../util-services/alert.service';
+import { AuthStore } from '../store/auth.store';
 
 @Injectable({
     providedIn: 'root',
 })
 export class AuthGuard implements CanActivate {
-    authService = inject(AuthService);
+    authStore = inject(AuthStore);
     alertSrevice = inject(AlertService);
     router = inject(Router);
 
     canActivate(): boolean {
-        if (this.authService.currUserSig()) {
+        if (this.authStore.currUser()) {
             return true;
         } else {
             this.router.navigateByUrl('/users/login');

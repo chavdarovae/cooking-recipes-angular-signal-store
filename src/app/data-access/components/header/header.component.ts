@@ -1,15 +1,15 @@
-import { CommonModule, UpperCasePipe } from '@angular/common';
+import { CommonModule, JsonPipe, UpperCasePipe } from '@angular/common';
 import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { IsAuthorisedDirective } from '../../directives/auth.directive';
 import { IAppMenuItem, ListFilterPipe, MENU_ITEMS } from '@app/utils';
-import { AuthService } from '../../services/auth.service';
+import { AuthStore } from '@app/data-access/store/auth.store';
 
 @Component({
     selector: 'rcp-header',
     templateUrl: './header.component.html',
     styleUrls: ['./header.component.scss'],
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         RouterModule,
@@ -19,7 +19,7 @@ import { AuthService } from '../../services/auth.service';
     ],
 })
 export class HeaderComponent {
-    protected authService = inject(AuthService);
+    protected authStore = inject(AuthStore);
 
     menuItems: IAppMenuItem[] = Object.entries(MENU_ITEMS).map(
         ([key, value]) => ({ title: key, ...value }),

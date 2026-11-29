@@ -6,12 +6,15 @@ import {
     withProps,
     withState,
 } from '@ngrx/signals';
-import { IRecipeRes, RecipesStateInterface } from '../utils/recipe.interface';
+import {
+    IRecipeRes,
+    RecipesStateInterface,
+} from '../../utils/recipe.interface';
 import { IGenericListRes, IMetaDataListRes } from '@app/utils';
 import { computed, inject } from '@angular/core';
-import { RecipeQuery } from '../utils/recipe.models';
+import { RecipeQuery } from '../../utils/recipe.models';
 import { ActivatedRoute, ParamMap } from '@angular/router';
-import { RecipeService } from './recipe.service';
+import { RecipeService } from '../../data-access/recipe.service';
 import { PaginationService } from '@app/data-access';
 import { toObservable } from '@angular/core/rxjs-interop';
 import { catchError, EMPTY, switchMap, tap } from 'rxjs';

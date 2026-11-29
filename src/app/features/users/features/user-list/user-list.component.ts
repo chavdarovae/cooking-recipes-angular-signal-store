@@ -19,6 +19,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { UserCradComponent } from '../../ui/user-card/user-card.component';
 import { UserQuery } from '../../utils/user.models';
 import { PaginationService } from '@app/data-access';
+import { UserService } from '../../data-access/user.service';
 
 @Component({
     selector: 'rcp-user-list',
@@ -31,19 +32,19 @@ import { PaginationService } from '@app/data-access';
         PaginationComponent,
         UserCradComponent,
     ],
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     providers: [NgForm],
 })
 export class UserListComponent {
     // services
-    private authService = inject(AuthService);
+    private userService = inject(UserService);
     private route = inject(ActivatedRoute);
     private router = inject(Router);
     private paginationService = inject(PaginationService<UserQuery>);
 
     // main entity
     accountsResSig: Signal<IGenericListRes<IAccount>> =
-        this.authService.accountsSig;
+        this.userService.accountsSig;
 
     // auxiliary variables
     queryParam = toSignal(this.route.queryParamMap);
@@ -71,7 +72,7 @@ export class UserListComponent {
                 if (currentJson === lastQueryJson) return;
                 lastQueryJson = currentJson;
 
-                this.authService.relaodAccountList(query);
+                this.userService.relaodAccountList(query);
                 this.paginationService.setState(query);
             },
             { allowSignalWrites: true },

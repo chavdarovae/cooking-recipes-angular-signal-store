@@ -6,7 +6,6 @@ import {
     ChangeDetectionStrategy,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { AuthService } from '@app/data-access';
 import { IGenericListRes, UserRolesEnum } from '@app/utils';
 import { RecipeService } from '../../data-access/recipe.service';
 import { IRecipeRes } from '../../utils/recipe.interface';
@@ -14,7 +13,7 @@ import { RecipeQuery } from '../../utils/recipe.models';
 import { FormsModule } from '@angular/forms';
 import { InputFieldComponent, InputSelectComponent } from '@app/ui';
 import { UserUpdateItem } from '@app/features/users/utils/user.models';
-import { tap } from 'rxjs';
+import { AuthStore } from '@app/data-access/store/auth.store';
 
 @Component({
     selector: 'rcp-recipes-account',
@@ -31,10 +30,10 @@ import { tap } from 'rxjs';
 export class RecipesAccountComponent implements OnInit {
     // services
     private recipeService = inject(RecipeService);
-    authService = inject(AuthService);
+    authStore = inject(AuthStore);
 
     // main entities
-    user = new UserUpdateItem(this.authService.currUserSig()!);
+    user = new UserUpdateItem(this.authStore.currUser()!);
     ownRecipesResSig: Signal<IGenericListRes<IRecipeRes>> =
         this.recipeService.recipesSig;
 
@@ -46,14 +45,12 @@ export class RecipesAccountComponent implements OnInit {
 
     ngOnInit(): void {
         this.recipeService.reloadRecipes(
-            new RecipeQuery(undefined, this.authService.currUserSig()?.id),
+            new RecipeQuery(undefined, this.authStore.currUser()?.id),
         );
     }
 
     updateOwnAccount() {
-        this.authService
-            .updateOwnAccount(this.user)
-            .pipe(tap(() => (this.isEditMode = false)))
-            .subscribe();
+        this.authStore.updateOwnAccount(this.user);
+        // .pipe(tap(() => (this.isEditMode = false)));
     }
 }

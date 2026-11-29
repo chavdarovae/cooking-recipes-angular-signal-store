@@ -5,12 +5,12 @@ import {
     ChangeDetectionStrategy,
 } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { AuthService } from './data-access/services/auth.service';
 import {
     AlertComponent,
     FooterComponent,
     HeaderComponent,
 } from './data-access';
+import { AuthStore } from './data-access/store/auth.store';
 
 @Component({
     selector: 'app-root',
@@ -20,9 +20,9 @@ import {
     imports: [RouterOutlet, HeaderComponent, FooterComponent, AlertComponent],
 })
 export class AppComponent implements OnInit {
-    public authService = inject(AuthService);
+    protected authStore = inject(AuthStore);
 
     ngOnInit(): void {
-        this.authService.getOwnAccount().subscribe();
+        this.authStore.getOwnAccount();
     }
 }

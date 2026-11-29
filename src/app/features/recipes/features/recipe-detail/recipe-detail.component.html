@@ -38,7 +38,7 @@
                             Back to Recipes
                         </button>
 
-                        @if (authService.currUserSig()?.id === selectedRecipeSig()?.owner) {
+                        @if (authStore.currUser()?.id === selectedRecipeSig()?.owner) {
                             <button
                                 class="danger"
                                 (click)="userIteractionSubj.next('deleteDialog')">

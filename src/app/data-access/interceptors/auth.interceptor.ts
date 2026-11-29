@@ -17,9 +17,14 @@ export class AuthInterceptor implements HttpInterceptor {
         next: HttpHandler,
     ): Observable<HttpEvent<unknown>> {
         const token = this.tokenService.getToken();
-        if (token !== null) {
-            req = req.clone({ withCredentials: true });
-        }
-        return next.handle(req);
+
+        const clonedReq = req.clone({
+            withCredentials: true,
+            ...(token !== null
+                ? { setHeaders: { 'X-XSRF-TOKEN': token } }
+                : {}),
+        });
+
+        return next.handle(clonedReq);
     }
 }

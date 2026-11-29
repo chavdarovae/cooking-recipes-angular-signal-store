@@ -5,7 +5,6 @@ import {
 } from '@angular/core';
 import {
     provideRouter,
-    RouterModule,
     withComponentInputBinding,
     withHashLocation,
 } from '@angular/router';
@@ -16,7 +15,6 @@ import {
     withInterceptorsFromDi,
     withXhr,
 } from '@angular/common/http';
-import { BrowserModule } from '@angular/platform-browser';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { routes } from './app.routes';
 import {
@@ -28,18 +26,7 @@ import {
 export const appConfig: ApplicationConfig = {
     providers: [
         provideZoneChangeDetection({ eventCoalescing: true }),
-        importProvidersFrom(
-            BrowserAnimationsModule,
-            BrowserModule,
-            RouterModule.forRoot(routes, {
-                anchorScrolling: 'enabled',
-                scrollPositionRestoration: 'enabled',
-                onSameUrlNavigation: 'reload',
-                useHash: true,
-            }),
-        ),
         provideRouter(routes, withComponentInputBinding(), withHashLocation()),
-        provideHttpClient(withXhr()),
         provideHttpClient(withXhr(), withInterceptorsFromDi()),
         {
             provide: HTTP_INTERCEPTORS,
@@ -56,5 +43,6 @@ export const appConfig: ApplicationConfig = {
             useClass: LoaderInterceptor,
             multi: true,
         },
+        importProvidersFrom(BrowserAnimationsModule),
     ],
 };
