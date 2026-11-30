@@ -8,8 +8,8 @@ import {
     UserQuery,
     UserUpdateItem,
 } from '@app/features/users/utils/user.models';
-import { PaginationService } from '@app/data-access';
 import { environment } from '../../../../environments/environment.prod';
+import { UtilService } from '@app/data-access/util-services/util.service';
 
 @Injectable({
     providedIn: 'root',
@@ -20,7 +20,7 @@ export class UserService {
 
     // services
     private http = inject(HttpClient);
-    private paginationService = inject(PaginationService);
+    private utilService = inject(UtilService);
 
     // service state account list
     private relaodAccountsSubj: Subject<UserQuery> = new Subject();
@@ -42,7 +42,7 @@ export class UserService {
 
     getAllAccounts(query: UserQuery): Observable<IGenericListRes<IAccount>> {
         const params =
-            this.paginationService.transformQueryIntoParams<UserQuery>(query);
+            this.utilService.transformQueryIntoParams<UserQuery>(query);
         return this.http.get<IGenericListRes<IAccount>>(
             this.ACCOUNT_BASE_URL + '/accounts',
             { params },

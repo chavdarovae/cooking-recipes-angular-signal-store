@@ -20,13 +20,14 @@ import {
 import { HttpErrorResponse } from '@angular/common/http';
 import { InputFieldComponent, InputSelectComponent } from '@app/ui';
 import { IUserRes, UserRolesEnum } from '@app/utils';
-import { AlertService, PaginationService } from '@app/data-access';
+import { AlertService } from '@app/data-access';
 import {
     UserCreateItem,
     UserQuery,
     UserUpdateItem,
 } from '../../utils/user.models';
 import { UserService } from '../../data-access/user.service';
+import { PaginationStore } from '@app/data-access/store/pagination.store';
 
 type UserUserInteractionType = 'update' | 'delete' | 'create';
 
@@ -48,7 +49,7 @@ export class UserCreateEditComponent implements OnInit {
     private userService = inject(UserService);
     private alertService = inject(AlertService);
     private router = inject(Router);
-    paginationService = inject(PaginationService<UserQuery>);
+    protected paginationStore = inject(PaginationStore<UserQuery>);
 
     // user interaction stream
     userIteractionSubj: Subject<UserUserInteractionType> = new Subject();

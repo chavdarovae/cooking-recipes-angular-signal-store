@@ -9,7 +9,7 @@ import {
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { InputFieldComponent, InputTextareaComponent } from '@app/ui';
-import { AlertService, PaginationService } from '@app/data-access';
+import { AlertService } from '@app/data-access';
 import {
     catchError,
     distinctUntilChanged,
@@ -23,6 +23,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { RecipeService } from '../../data-access/recipe.service';
 import { RecipeCreateItem, RecipeUpdateItem } from '../../utils/recipe.models';
 import { IRecipeRes } from '../../utils/recipe.interface';
+import { PaginationStore } from '@app/data-access/store/pagination.store';
 
 type RecipeUserInteractionType = 'create' | 'update';
 
@@ -44,7 +45,7 @@ export class RecipeCreateEditComponent implements OnInit {
     private recipeService = inject(RecipeService);
     private alertService = inject(AlertService);
     private router = inject(Router);
-    paginationService = inject(PaginationService);
+    protected paginationStore = inject(PaginationStore);
 
     // user interaction stream
     userIteractionSubj: Subject<RecipeUserInteractionType> = new Subject();
@@ -90,7 +91,7 @@ export class RecipeCreateEditComponent implements OnInit {
             }),
             tap(() => {
                 this.router.navigate(['/recipes'], {
-                    queryParams: this.paginationService.prevReqMetaData(),
+                    queryParams: this.paginationStore.prevReqMetaData(),
                     queryParamsHandling: 'merge',
                 });
                 this.alertService.showAlert({

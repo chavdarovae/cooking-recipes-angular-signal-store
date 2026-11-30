@@ -7,11 +7,10 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ModalComponent } from '@app/ui';
-import { PaginationService } from '@app/data-access';
-
 import { RecipeQuery } from '../../utils/recipe.models';
 import { AuthStore } from '@app/data-access/store/auth.store';
 import { RecipeDetailStore } from './recipe-detail.store';
+import { PaginationStore } from '@app/data-access/store/pagination.store';
 
 export type RecipeUserInteractionType = 'deleteDialog' | 'delete' | 'recommend';
 
@@ -27,7 +26,7 @@ export class RecipeDetailComponent implements OnInit {
     // services
     private recipeDetailStore = inject(RecipeDetailStore);
     protected authStore = inject(AuthStore);
-    protected paginationService = inject(PaginationService<RecipeQuery>);
+    protected paginationStore = inject(PaginationStore<RecipeQuery>);
 
     // implicit input from routing
     @Input() id!: string;

@@ -6,7 +6,6 @@ import {
     Signal,
     ChangeDetectionStrategy,
 } from '@angular/core';
-import { AuthService } from '@app/data-access/services/auth.service';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import {
     InputFieldComponent,
@@ -18,8 +17,8 @@ import { IAccount, IGenericListRes, UserRolesEnum } from '@app/utils';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { UserCradComponent } from '../../ui/user-card/user-card.component';
 import { UserQuery } from '../../utils/user.models';
-import { PaginationService } from '@app/data-access';
 import { UserService } from '../../data-access/user.service';
+import { PaginationStore } from '@app/data-access/store/pagination.store';
 
 @Component({
     selector: 'rcp-user-list',
@@ -40,7 +39,7 @@ export class UserListComponent {
     private userService = inject(UserService);
     private route = inject(ActivatedRoute);
     private router = inject(Router);
-    private paginationService = inject(PaginationService<UserQuery>);
+    private paginationStore = inject(PaginationStore<UserQuery>);
 
     // main entity
     accountsResSig: Signal<IGenericListRes<IAccount>> =
@@ -73,7 +72,7 @@ export class UserListComponent {
                 lastQueryJson = currentJson;
 
                 this.userService.relaodAccountList(query);
-                this.paginationService.setState(query);
+                this.paginationStore.persisitMetaData(query);
             },
             { allowSignalWrites: true },
         );

@@ -11,9 +11,9 @@ import { computed, inject } from '@angular/core';
 import { RecipeQuery } from '../../utils/recipe.models';
 import { ParamMap } from '@angular/router';
 import { RecipeService } from '../../data-access/recipe.service';
-import { PaginationService } from '@app/data-access';
 import { catchError, EMPTY, pipe, switchMap, tap } from 'rxjs';
 import { rxMethod } from '@ngrx/signals/rxjs-interop';
+import { PaginationStore } from '@app/data-access/store/pagination.store';
 
 interface RecipesStateInterface {
     recipeRes: IGenericListRes<IRecipeRes>;
@@ -48,13 +48,13 @@ export const RecipeListStore = signalStore(
         (
             store,
             recipeService = inject(RecipeService),
-            paginationService = inject(PaginationService),
+            paginationStore = inject(PaginationStore),
         ) => ({
             loadRecipeList: rxMethod<RecipeQuery>(
                 pipe(
                     tap((query) => {
                         patchState(store, { error: null, isLoading: true });
-                        paginationService.setState(query);
+                        paginationStore.persisitMetaData(query);
                     }),
                     switchMap((query) => recipeService.getAll(query)),
                     tap((recipeRes) =>

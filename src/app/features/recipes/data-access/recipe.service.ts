@@ -9,15 +9,15 @@ import {
     RecipeUpdateItem,
     RecipeQuery,
 } from '../utils/recipe.models';
-import { PaginationService } from '@app/data-access';
 import { environment } from '../../../../environments/environment.prod';
+import { UtilService } from '@app/data-access/util-services/util.service';
 
 @Injectable({
     providedIn: 'root',
 })
 export class RecipeService {
     private http = inject(HttpClient);
-    private paginationService = inject(PaginationService);
+    private utilService = inject(UtilService);
 
     //auxiliary variables
     accountApi = environment.backendUrl + '/api/recipes';
@@ -29,7 +29,7 @@ export class RecipeService {
         .pipe(
             switchMap((query: RecipeQuery) => {
                 const params =
-                    this.paginationService.transformQueryIntoParams<RecipeQuery>(
+                    this.utilService.transformQueryIntoParams<RecipeQuery>(
                         query,
                     );
 
@@ -73,7 +73,7 @@ export class RecipeService {
 
     getAll(query: RecipeQuery): Observable<IGenericListRes<IRecipeRes>> {
         const params =
-            this.paginationService.transformQueryIntoParams<RecipeQuery>(query);
+            this.utilService.transformQueryIntoParams<RecipeQuery>(query);
 
         return this.http.get<IGenericListRes<IRecipeRes>>(this.accountApi, {
             params,
