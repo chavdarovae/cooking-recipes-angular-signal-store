@@ -1,75 +1,74 @@
-@if ({ ui: userIteraction$ | async }; as subs) {
-    <div class="container">
-        @if (selectedRecipeSig()) {
-            <article class="recipe">
-                <h2>{{ selectedRecipeSig()?.title }}</h2>
+@let currRecipe = recipeDetailStore.currRecipe();
+<div class="container">
+    @if (currRecipe) {
+        <article class="recipe">
+            <h2>{{ currRecipe?.title }}</h2>
 
-                <div class="recipe__block">
-                    <div
-                        class="likes"
-                        [title]="$safeNavigationMigration(selectedRecipeSig()?.recommendList?.length) + 'other users liked this recipe'">
-                        <span>{{ selectedRecipeSig()?.recommendList?.length }}</span>
-                        <i class="icon icon--help fa-solid fa-heart"></i>
-                    </div>
-                    <img
-                        src="{{ selectedRecipeSig()?.image }}"
-                        alt="{{ selectedRecipeSig()?.title }}" />
+            <div class="recipe__block">
+                <div
+                    class="likes"
+                    [title]="currRecipe?.recommendList?.length + 'other users liked this recipe'">
+                    <span>{{ currRecipe?.recommendList?.length }}</span>
+                    <i class="icon icon--help fa-solid fa-heart"></i>
                 </div>
+                <img
+                    src="{{ currRecipe?.image }}"
+                    alt="{{ currRecipe?.title }}" />
+            </div>
 
-                <div class="recipe__block col col--space-btw">
-                    <p>{{ selectedRecipeSig()?.description }}</p>
+            <div class="recipe__block col col--space-btw">
+                <p>{{ currRecipe?.description }}</p>
 
-                    <hr />
+                <hr />
 
-                    <h3>Ingredients:</h3>
-                    <p>{{ selectedRecipeSig()?.ingredients }}</p>
+                <h3>Ingredients:</h3>
+                <p>{{ currRecipe?.ingredients }}</p>
 
-                    <hr />
+                <hr />
 
-                    <h3>Instructions:</h3>
-                    <p>{{ selectedRecipeSig()?.instructions }}</p>
+                <h3>Instructions:</h3>
+                <p>{{ currRecipe?.instructions }}</p>
 
-                    <hr />
+                <hr />
 
-                    <div class="row row--no-wrap row--space-btw gap-10 w100 mt-20">
+                <div class="row row--no-wrap row--space-btw gap-10 w100 mt-20">
+                    <button
+                        [routerLink]="['/recipes']"
+                        [queryParams]="paginationService.prevReqMetaData()">
+                        Back to Recipes
+                    </button>
+
+                    @if (authStore.currUser()?.id === currRecipe?.owner) {
                         <button
-                            [routerLink]="['/recipes']"
-                            [queryParams]="paginationService.prevReqMetaData()">
-                            Back to Recipes
+                            class="danger"
+                            (click)="recipeDetailStore.openDeleteModal()">
+                            Delete
                         </button>
-
-                        @if (authStore.currUser()?.id === selectedRecipeSig()?.owner) {
-                            <button
-                                class="danger"
-                                (click)="userIteractionSubj.next('deleteDialog')">
-                                Delete
-                            </button>
-                            <button
-                                class="accent"
-                                [routerLink]="['/recipes/create-edit/' + $safeNavigationMigration(selectedRecipeSig()?.id)]"
-                                [state]="{ recipe: selectedRecipeSig() }">
-                                Edit
-                            </button>
-                        } @else {
-                            <button
-                                class="accent"
-                                (click)="userIteractionSubj.next('recommend')"
-                                [disabled]="isAlreadyRecommendedByCurrUser()">
-                                Recommend
-                            </button>
-                        }
-                    </div>
+                        <button
+                            class="accent"
+                            [routerLink]="['/recipes/create-edit/' + $safeNavigationMigration(currRecipe?.id)]"
+                            [state]="{ recipe: currRecipe }">
+                            Edit
+                        </button>
+                    } @else {
+                        <button
+                            class="accent"
+                            (click)="recipeDetailStore.recommendRecipe()"
+                            [disabled]="isAlreadyRecommendedByCurrUser()">
+                            Recommend
+                        </button>
+                    }
                 </div>
-            </article>
+            </div>
+        </article>
 
-            @if (false) {
-                <div>You've already recommended this recipe!</div>
-            }
-
-            <rcp-modal
-                [show]="showModal"
-                entity="recipe"
-                (close)="onModalClosed($event)"></rcp-modal>
+        @if (false) {
+            <div>You've already recommended this recipe!</div>
         }
-    </div>
-}
+
+        <rcp-modal
+            [show]="recipeDetailStore.showModal()"
+            entity="recipe"
+            (close)="onModalClosed($event)"></rcp-modal>
+    }
+</div>

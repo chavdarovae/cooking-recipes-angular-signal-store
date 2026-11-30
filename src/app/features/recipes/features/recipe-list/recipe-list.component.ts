@@ -6,7 +6,7 @@ import {
 } from '@angular/core';
 import { InputFieldComponent, PaginationComponent } from '@app/ui';
 import { NgForm } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { RecipeCardComponent } from '../../ui/recipe-card/recipe-card.component';
 import { RecipeListStore } from './recipe-list.store';
 import { AuthStore } from '@app/data-access/store/auth.store';
@@ -28,13 +28,16 @@ export class RecipeListComponent implements OnInit {
     // services
     protected authStore = inject(AuthStore);
     private router = inject(Router);
-    private store = inject(RecipeListStore);
+    private recipeListStore = inject(RecipeListStore);
+    private activatedRoute = inject(ActivatedRoute);
 
     constructor() {}
 
     ngOnInit(): void {
-        this.store.recipesRes$.subscribe();
-        this.store.activatedRoute$.subscribe();
+        this.recipeListStore.subscribeToRouteChanges(
+            this.activatedRoute.queryParamMap,
+        );
+        this.recipeListStore.loadRecipeList(this.recipeListStore.query());
     }
 
     protected onSearchStringChange(search: string) {

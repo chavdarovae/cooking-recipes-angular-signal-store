@@ -67,6 +67,10 @@ export class RecipeService {
         this.selectedRecipeSubj.next(id);
     }
 
+    getRecipeById(id: string): Observable<IRecipeRes> {
+        return this.http.get<IRecipeRes>(`${this.accountApi}/${id}`);
+    }
+
     getAll(query: RecipeQuery): Observable<IGenericListRes<IRecipeRes>> {
         const params =
             this.paginationService.transformQueryIntoParams<RecipeQuery>(query);
