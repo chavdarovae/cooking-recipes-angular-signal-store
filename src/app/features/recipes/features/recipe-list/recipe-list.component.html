@@ -1,4 +1,7 @@
 <div class="container">
+    @let recipeList = recipeList$ | async;
+    @let metaData = state.recipeRes().metaData;
+
     <form class="form form--filter">
         <i class="icon icon--help fa-solid fa-magnifying-glass"></i>
         <rcp-input-field
@@ -6,7 +9,7 @@
             inpType="text"
             placeholder="Recipe title"
             [isTypeAhead]="true"
-            [inpValue]="recipeListStore.query().search ?? ''"
+            [inpValue]="query().search ?? ''"
             (onInpChanged)="onSearchStringChange($event)"></rcp-input-field>
     </form>
 
@@ -19,10 +22,10 @@
                 +
             </span>
         }
-        @if (recipeListStore.isLoading()) {
+        @if (state.isLoading()) {
             <div class="loader"></div>
         } @else {
-            @for (recipe of recipeListStore.recipeRes().data; track recipe.id) {
+            @for (recipe of recipeList; track recipe.id) {
                 <rcp-recipe-card [recipe]="recipe"></rcp-recipe-card>
             } @empty {
                 <h5 class="row row--centered row--middle">No results found!</h5>
@@ -31,6 +34,6 @@
     </div>
 
     <rcp-pagination
-        [paging]="recipeListStore.recipeRes().metaData"
+        [paging]="metaData"
         (onPagingChange)="onPagingChange($event)"></rcp-pagination>
 </div>

@@ -71,7 +71,7 @@ export class RecipeService {
         return this.http.get<IRecipeRes>(`${this.accountApi}/${id}`);
     }
 
-    getAll(query: RecipeQuery): Observable<IGenericListRes<IRecipeRes>> {
+    getAllRecipes(query: RecipeQuery): Observable<IGenericListRes<IRecipeRes>> {
         const params =
             this.utilService.transformQueryIntoParams<RecipeQuery>(query);
 

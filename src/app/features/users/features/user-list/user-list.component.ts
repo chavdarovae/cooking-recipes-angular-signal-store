@@ -4,7 +4,6 @@ import {
     inject,
     Signal,
     ChangeDetectionStrategy,
-    OnInit,
     effect,
 } from '@angular/core';
 import { ActivatedRoute, ParamMap, Router, RouterLink } from '@angular/router';
@@ -26,7 +25,7 @@ import { UserQuery } from '../../utils/user.models';
 import { UserService } from '../../data-access/user.service';
 import { PaginationService } from '@app/data-access';
 import { patchState, signalState } from '@ngrx/signals';
-import { catchError, EMPTY, map, switchMap, tap } from 'rxjs';
+import { catchError, EMPTY, map, Observable, switchMap, tap } from 'rxjs';
 import { AsyncPipe } from '@angular/common';
 
 interface UserListState {
@@ -63,8 +62,8 @@ const initialState: UserListState = {
 })
 export class UserListComponent {
     // services
-    private paginationService = inject(PaginationService<UserQuery>);
     private userService = inject(UserService);
+    private paginationService = inject(PaginationService<UserQuery>);
     private route = inject(ActivatedRoute);
     private router = inject(Router);
 
@@ -88,55 +87,57 @@ export class UserListComponent {
             patchState(this.state, { error: null, isLoading: true });
             this.paginationService.persistMetaData(query);
         }),
-        switchMap((query) =>
-            this.userService.getAllAccounts(query).pipe(
-                tap((userRes: IGenericListRes<IAccount>) =>
-                    patchState(this.state, {
-                        userRes,
-                        error: null,
-                        isLoading: false,
-                    }),
-                ),
-                map((userRes: IGenericListRes<IAccount>) => userRes.data),
-                catchError((err) => {
-                    patchState(this.state, {
-                        error: err,
-                        isLoading: false,
-                    });
-                    return EMPTY;
-                }),
-            ),
-        ),
+        switchMap((query: UserQuery) => this.getAllAccounts(query)),
     );
 
     // auxiliary variables
     protected readonly userRolesEnum = UserRolesEnum;
 
     constructor() {
-        // this.paginationService.init('userListMetaData');
+        this.paginationService.init('userListMetaData');
         effect(() => {
             patchState(this.state, { queryParams: this.queryParams() });
         });
     }
 
-    onSearchChanged(search: string) {
+    protected onSearchChanged(search: string) {
         this.router.navigate([], {
             queryParams: { search, page: 1 },
             queryParamsHandling: 'merge', // keeps existing params
         });
     }
 
-    onRoleChanged(role: string) {
+    protected onRoleChanged(role: string) {
         this.router.navigate([], {
             queryParams: { role, page: 1 },
             queryParamsHandling: 'merge',
         });
     }
 
-    onPagingChange(paging: { page: number; pageSize: number }) {
+    protected onPagingChange(paging: { page: number; pageSize: number }) {
         this.router.navigate([], {
             queryParams: paging,
             queryParamsHandling: 'merge',
         });
+    }
+
+    private getAllAccounts(query: UserQuery): Observable<IAccount[]> {
+        return this.userService.getAllAccounts(query).pipe(
+            tap((userRes: IGenericListRes<IAccount>) =>
+                patchState(this.state, {
+                    userRes,
+                    error: null,
+                    isLoading: false,
+                }),
+            ),
+            map((userRes: IGenericListRes<IAccount>) => userRes.data),
+            catchError((err) => {
+                patchState(this.state, {
+                    error: err,
+                    isLoading: false,
+                });
+                return EMPTY;
+            }),
+        );
     }
 }
