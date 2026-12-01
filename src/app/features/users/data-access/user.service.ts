@@ -2,13 +2,10 @@ import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { IAccount, IGenericListRes } from '@app/utils';
-import {
-    UserCreateItem,
-    UserQuery,
-    UserUpdateItem,
-} from '@app/features/users/utils/user.models';
+import { UserQuery } from '@app/features/users/utils/user.models';
 import { environment } from '../../../../environments/environment.prod';
 import { UtilService } from '@app/data-access/util-services/util.service';
+import { IUserCreateDTO, IUserUpdateDTO } from '../utils/user.interface';
 
 @Injectable({
     providedIn: 'root',
@@ -34,11 +31,11 @@ export class UserService {
         return this.http.get<IAccount>(this.ACCOUNT_BASE_URL + '/' + userId);
     }
 
-    create(createDto: UserCreateItem): Observable<IAccount> {
+    create(createDto: IUserCreateDTO): Observable<IAccount> {
         return this.http.post<IAccount>(this.ACCOUNT_BASE_URL, createDto);
     }
 
-    update(userId: string, updateDto: UserUpdateItem): Observable<IAccount> {
+    update(userId: string, updateDto: IUserUpdateDTO): Observable<IAccount> {
         return this.http.put<IAccount>(
             this.ACCOUNT_BASE_URL + '/' + userId,
             updateDto,

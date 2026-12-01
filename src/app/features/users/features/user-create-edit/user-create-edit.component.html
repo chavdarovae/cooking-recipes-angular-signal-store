@@ -16,11 +16,11 @@
                 label="Email"
                 modelName="email"
                 inpType="text"
-                [isDisabled]="isUpdateEntity(user)"
+                [isDisabled]="isUpdateMode()"
                 [inpValue]="user.email"
                 (onInpChanged)="user.email = $event"></rcp-input-field>
 
-            @if (isCreateEntity(user)) {
+            @if (isCreateMode()) {
                 <rcp-input-field
                     label="Password"
                     modelName="password"
@@ -43,19 +43,19 @@
                     [queryParams]="paginationService.prevReqMetaData()">
                     Back to Users
                 </button>
-                @if (isUpdateEntity(user)) {
+                @if (isUpdateMode()) {
                     <button
                         class="danger"
-                        (click)="userIteractionSubj.next('delete')">
+                        (click)="onBtnClick('delete')">
                         {{ 'delete' | titlecase }} User
                     </button>
                 }
                 <button
                     type="submit"
                     class="accent"
-                    (click)="userIteractionSubj.next(allowedInteraction)"
+                    (click)="onBtnClick(allowedInteraction())"
                     [disabled]="userEditForm.invalid || userEditForm.pristine">
-                    {{ allowedInteraction | titlecase }} User
+                    {{ allowedInteraction() | titlecase }} User
                 </button>
             </div>
         </form>

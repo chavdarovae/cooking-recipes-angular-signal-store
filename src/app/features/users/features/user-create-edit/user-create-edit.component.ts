@@ -5,6 +5,8 @@ import {
     Input,
     OnInit,
     ChangeDetectionStrategy,
+    signal,
+    computed,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
@@ -13,11 +15,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { InputFieldComponent, InputSelectComponent } from '@app/ui';
 import { IAccount, IUserRes, UserRolesEnum } from '@app/utils';
 import { AlertService, PaginationService } from '@app/data-access';
-import {
-    UserCreateItem,
-    UserQuery,
-    UserUpdateItem,
-} from '../../utils/user.models';
+import { UserCreateEditModel, UserQuery } from '../../utils/user.models';
 import { UserService } from '../../data-access/user.service';
 
 type UserInteractionType = 'update' | 'delete' | 'create';
@@ -47,10 +45,18 @@ export class UserCreateEditComponent implements OnInit {
         new Subject();
     protected userIteraction$!: Observable<IUserRes>;
     private currInteraction!: UserInteractionType;
-    protected allowedInteraction!: UserInteractionType;
+    protected allowedInteraction = signal<UserInteractionType>('create');
+
+    // computed
+    protected isCreateMode = computed<boolean>(() => {
+        return this.allowedInteraction() === 'create';
+    });
+    protected isUpdateMode = computed<boolean>(() => {
+        return this.allowedInteraction() === 'update';
+    });
 
     // main entity
-    protected user!: IUserRes | UserUpdateItem | UserCreateItem;
+    protected user!: UserCreateEditModel;
 
     // implicit input from routing
     @Input() id!: string;
@@ -61,21 +67,17 @@ export class UserCreateEditComponent implements OnInit {
     ngOnInit(): void {
         const stateUser = history.state?.['user'];
         if (stateUser) {
-            this.user = new UserUpdateItem(stateUser);
-            this.allowedInteraction = 'update';
+            this.user = new UserCreateEditModel(stateUser);
+            this.allowedInteraction.set('update');
         } else if (this.id === 'add-new-entity') {
-            this.user = new UserCreateItem();
-            this.allowedInteraction = 'create';
+            this.user = new UserCreateEditModel();
+            this.allowedInteraction.set('create');
         }
         this.userIteraction$ = this.getUserInteraction();
     }
 
-    protected isUpdateEntity(obj: any): obj is UserUpdateItem {
-        return obj && obj.id;
-    }
-
-    protected isCreateEntity(obj: any): obj is UserCreateItem {
-        return obj && !obj.id;
+    protected onBtnClick(action: UserInteractionType): void {
+        this.userIteractionSubj.next(action);
     }
 
     private getUserInteraction(): Observable<IAccount> {
@@ -110,14 +112,14 @@ export class UserCreateEditComponent implements OnInit {
     private getRequest(action: UserInteractionType): Observable<IAccount> {
         switch (action) {
             case 'create':
-                return this.userService.create(this.user as UserCreateItem);
+                return this.userService.create(this.user.toCreateDTO());
             case 'update':
                 return this.userService.update(
-                    (this.user as UserUpdateItem)!.id,
-                    this.user as UserUpdateItem,
+                    this.user.id!,
+                    this.user.toUpdateDTO(),
                 );
             case 'delete':
-                return this.userService.delete(this.id);
+                return this.userService.delete(this.user.id!);
         }
     }
 }
