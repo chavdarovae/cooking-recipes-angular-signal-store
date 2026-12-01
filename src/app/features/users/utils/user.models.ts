@@ -1,9 +1,4 @@
-import {
-    IUserRes,
-    UserCreateType,
-    UserRolesEnum,
-    UserUpdateType,
-} from '@app/utils';
+import { IUserRes, UserRolesEnum } from '@app/utils';
 import { MetaDataReqModel } from '@app/utils/models/generic.models';
 import { IUserCreateDTO, IUserUpdateDTO } from './user.interface';
 
@@ -15,7 +10,7 @@ export class UserCreateEditModel {
     password?: string;
 
     constructor(user?: IUserRes) {
-        const { id, username, email, role, ...rest } = user ?? {};
+        const { id, username, email, role } = user ?? {};
         this.id = id ?? '';
         this.username = username ?? '';
         this.email = email ?? '';

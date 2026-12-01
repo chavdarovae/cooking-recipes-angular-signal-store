@@ -40,6 +40,12 @@ export class UserCreateEditComponent implements OnInit {
     private router = inject(Router);
     protected paginationService = inject(PaginationService<UserQuery>);
 
+    // implicit input from routing
+    @Input() id!: string;
+
+    // main entity
+    protected user!: UserCreateEditModel;
+
     // user interaction
     private readonly userIteractionSubj: Subject<UserInteractionType> =
         new Subject();
@@ -55,24 +61,13 @@ export class UserCreateEditComponent implements OnInit {
         return this.allowedInteraction() === 'update';
     });
 
-    // main entity
-    protected user!: UserCreateEditModel;
-
-    // implicit input from routing
-    @Input() id!: string;
-
     // auxiliary constants
     protected readonly userRolesEnum = UserRolesEnum;
 
     ngOnInit(): void {
         const stateUser = history.state?.['user'];
-        if (stateUser) {
-            this.user = new UserCreateEditModel(stateUser);
-            this.allowedInteraction.set('update');
-        } else if (this.id === 'add-new-entity') {
-            this.user = new UserCreateEditModel();
-            this.allowedInteraction.set('create');
-        }
+        this.allowedInteraction.set(stateUser ? 'update' : 'create');
+        this.user = new UserCreateEditModel(stateUser);
         this.userIteraction$ = this.getUserInteraction();
     }
 
