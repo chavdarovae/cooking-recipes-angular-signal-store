@@ -16,7 +16,7 @@ import { RecipeService } from '../../data-access/recipe.service';
 import { RecipeCreateItem, RecipeUpdateItem } from '../../utils/recipe.models';
 import { IRecipeRes } from '../../utils/recipe.interface';
 
-type RecipeUserInteractionType = 'create' | 'update';
+type RecipeInteractionType = 'create' | 'update';
 
 @Component({
     selector: 'rcp-recipe-create-edit',
@@ -39,11 +39,11 @@ export class RecipeCreateEditComponent implements OnInit {
     private router = inject(Router);
 
     // user interaction
-    private readonly userIteractionSubj: Subject<RecipeUserInteractionType> =
+    private readonly userIteractionSubj: Subject<RecipeInteractionType> =
         new Subject();
     protected userIteraction$!: Observable<IRecipeRes>;
-    private currInteraction!: RecipeUserInteractionType;
-    protected allowedInteraction!: RecipeUserInteractionType;
+    private currInteraction!: RecipeInteractionType;
+    protected allowedInteraction!: RecipeInteractionType;
 
     // main entity
     protected recipe!: IRecipeRes | RecipeCreateItem | RecipeUpdateItem;
@@ -65,13 +65,13 @@ export class RecipeCreateEditComponent implements OnInit {
         this.userIteraction$ = this.getUserInteraction();
     }
 
-    protected onButClick(action: RecipeUserInteractionType) {
+    protected onButClick(action: RecipeInteractionType) {
         this.userIteractionSubj.next(action);
     }
 
     private getUserInteraction(): Observable<IRecipeRes> {
         return this.userIteractionSubj.asObservable().pipe(
-            exhaustMap((action: RecipeUserInteractionType) => {
+            exhaustMap((action: RecipeInteractionType) => {
                 if (!this.recipe) {
                     return EMPTY;
                 }
@@ -102,9 +102,7 @@ export class RecipeCreateEditComponent implements OnInit {
         );
     }
 
-    private getRequest(
-        action: RecipeUserInteractionType,
-    ): Observable<IRecipeRes> {
+    private getRequest(action: RecipeInteractionType): Observable<IRecipeRes> {
         switch (action) {
             case 'create':
                 return this.recipeService.create(

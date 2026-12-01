@@ -12,6 +12,7 @@ import {
     catchError,
     distinctUntilChanged,
     EMPTY,
+    exhaustMap,
     Observable,
     Subject,
     switchMap,
@@ -19,7 +20,7 @@ import {
 } from 'rxjs';
 import { HttpErrorResponse } from '@angular/common/http';
 import { InputFieldComponent, InputSelectComponent } from '@app/ui';
-import { IUserRes, UserRolesEnum } from '@app/utils';
+import { IAccount, IUserRes, UserRolesEnum } from '@app/utils';
 import { AlertService, PaginationService } from '@app/data-access';
 import {
     UserCreateItem,
@@ -28,7 +29,7 @@ import {
 } from '../../utils/user.models';
 import { UserService } from '../../data-access/user.service';
 
-type UserUserInteractionType = 'update' | 'delete' | 'create';
+type UserInteractionType = 'update' | 'delete' | 'create';
 
 @Component({
     selector: 'rcp-user-create-edit',
@@ -50,69 +51,83 @@ export class UserCreateEditComponent implements OnInit {
     private router = inject(Router);
     protected paginationService = inject(PaginationService<UserQuery>);
 
-    // user interaction stream
-    userIteractionSubj: Subject<UserUserInteractionType> = new Subject();
-    userIteraction$!: Observable<IUserRes>;
-    allowedInteraction!: UserUserInteractionType;
+    // user interaction
+    private readonly userIteractionSubj: Subject<UserInteractionType> =
+        new Subject();
+    protected userIteraction$!: Observable<IUserRes>;
+    private currInteraction!: UserInteractionType;
+    protected allowedInteraction!: UserInteractionType;
 
     // main entity
-    user!: IUserRes | UserUpdateItem | UserCreateItem;
-    currInteraction!: UserUserInteractionType;
-    userRolesEnum = UserRolesEnum;
+    protected user!: IUserRes | UserUpdateItem | UserCreateItem;
 
     // implicit input from routing
     @Input() id!: string;
 
+    // auxiliary constants
+    protected readonly userRolesEnum = UserRolesEnum;
+
     ngOnInit(): void {
-        if (history.state?.['user']) {
-            this.user = new UserUpdateItem(history.state?.['user']);
-        } else if (!this.user && this.id === 'add-new-entity') {
+        const stateUser = history.state?.['user'];
+        if (stateUser) {
+            this.user = new UserUpdateItem(stateUser);
+            this.allowedInteraction = 'update';
+        } else if (this.id === 'add-new-entity') {
             this.user = new UserCreateItem();
+            this.allowedInteraction = 'create';
         }
-        this.allowedInteraction = (this.user as IUserRes)?.id
-            ? 'update'
-            : 'create';
-        this.initUserInteraction();
+        this.userIteraction$ = this.getUserInteraction();
     }
 
-    isUpdateEntity(obj: any): obj is UserUpdateItem {
+    protected isUpdateEntity(obj: any): obj is UserUpdateItem {
         return obj && obj.id;
     }
 
-    isCreateEntity(obj: any): obj is UserCreateItem {
+    protected isCreateEntity(obj: any): obj is UserCreateItem {
         return obj && !obj.id;
     }
 
-    private initUserInteraction(): void {
-        this.userIteraction$ = this.userIteractionSubj.asObservable().pipe(
-            distinctUntilChanged(),
-            tap((action) => (this.currInteraction = action)),
-            switchMap((action) => {
-                switch (action) {
-                    case 'create':
-                        return this.userService.createAccount(
-                            this.user as UserCreateItem,
-                        );
-                    case 'update':
-                        return this.userService.updateAccount(
-                            this.user as UserUpdateItem,
-                        );
-                    case 'delete':
-                        return this.userService.deleteAccount(this.id);
+    private getUserInteraction(): Observable<IAccount> {
+        return this.userIteractionSubj.asObservable().pipe(
+            exhaustMap((action) => {
+                if (!this.user) {
+                    return EMPTY;
                 }
-            }),
-            tap(() => {
-                this.router.navigateByUrl('/users');
-                this.alertService.showAlert({
-                    alert: `The user was successfully ${this.currInteraction}d!`,
-                    type: 'success',
-                });
-            }),
-            catchError((err: HttpErrorResponse) => {
-                console.error('User operation failed:', err);
-                this.initUserInteraction();
-                return EMPTY;
+                this.currInteraction = action;
+
+                return this.getRequest(action).pipe(
+                    tap(() => {
+                        this.router.navigateByUrl('/users');
+                        this.alertService.showAlert({
+                            alert: `The user was successfully ${this.currInteraction}d!`,
+                            type: 'success',
+                        });
+                    }),
+                    catchError((err: HttpErrorResponse) => {
+                        console.error('User operation failed:', err);
+                        this.alertService.showAlert({
+                            alert: `Something went wrong and the user was successfully ${this.currInteraction}d!`,
+                            type: 'danger',
+                        });
+                        return EMPTY;
+                    }),
+                );
             }),
         );
+    }
+
+    private getRequest(action: UserInteractionType): Observable<IAccount> {
+        switch (action) {
+            case 'create':
+                return this.userService.createAccount(
+                    this.user as UserCreateItem,
+                );
+            case 'update':
+                return this.userService.updateAccount(
+                    this.user as UserUpdateItem,
+                );
+            case 'delete':
+                return this.userService.deleteAccount(this.id);
+        }
     }
 }
