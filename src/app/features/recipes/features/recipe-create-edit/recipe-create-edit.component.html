@@ -56,9 +56,8 @@
                         Back to Recipes
                     </button>
                     <button
-                        type="submit"
                         class="accent"
-                        (click)="userIteractionSubj.next(allowedInteraction)"
+                        (click)="onButClick(allowedInteraction)"
                         [disabled]="createForm.invalid || createForm.pristine">
                         {{ allowedInteraction | titlecase }} Recipe
                     </button>

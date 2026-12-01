@@ -10,15 +10,7 @@ import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { InputFieldComponent, InputTextareaComponent } from '@app/ui';
 import { AlertService, PaginationService } from '@app/data-access';
-import {
-    catchError,
-    distinctUntilChanged,
-    EMPTY,
-    Observable,
-    Subject,
-    switchMap,
-    tap,
-} from 'rxjs';
+import { catchError, EMPTY, exhaustMap, Observable, Subject, tap } from 'rxjs';
 import { HttpErrorResponse } from '@angular/common/http';
 import { RecipeService } from '../../data-access/recipe.service';
 import { RecipeCreateItem, RecipeUpdateItem } from '../../utils/recipe.models';
@@ -30,7 +22,7 @@ type RecipeUserInteractionType = 'create' | 'update';
     selector: 'rcp-recipe-create-edit',
     templateUrl: './recipe-create-edit.component.html',
     styleUrl: './recipe-create-edit.component.scss',
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         FormsModule,
@@ -43,66 +35,86 @@ export class RecipeCreateEditComponent implements OnInit {
     // services
     private recipeService = inject(RecipeService);
     private alertService = inject(AlertService);
-    private router = inject(Router);
     protected paginationService = inject(PaginationService);
+    private router = inject(Router);
 
-    // user interaction stream
-    userIteractionSubj: Subject<RecipeUserInteractionType> = new Subject();
-    userIteraction$!: Observable<IRecipeRes>;
-    allowedInteraction!: RecipeUserInteractionType;
+    // user interaction
+    private readonly userIteractionSubj: Subject<RecipeUserInteractionType> =
+        new Subject();
+    protected userIteraction$!: Observable<IRecipeRes>;
+    private currInteraction!: RecipeUserInteractionType;
+    protected allowedInteraction!: RecipeUserInteractionType;
 
     // main entity
-    recipe!: IRecipeRes | RecipeCreateItem | RecipeUpdateItem;
-    currInteraction!: RecipeUserInteractionType;
+    protected recipe!: IRecipeRes | RecipeCreateItem | RecipeUpdateItem;
 
     // implicit input from routing
     @Input() id!: string;
 
     ngOnInit(): void {
-        if (history.state?.['recipe']) {
-            this.recipe = new RecipeUpdateItem(history.state?.['recipe']);
-        } else if (!this.recipe && this.id === 'add-new-entity') {
+        const stateRecipe = history.state?.['recipe'];
+
+        if (stateRecipe) {
+            this.recipe = new RecipeUpdateItem(stateRecipe);
+            this.allowedInteraction = 'update';
+        } else if (this.id === 'add-new-entity') {
             this.recipe = new RecipeCreateItem();
+            this.allowedInteraction = 'create';
         }
 
-        this.allowedInteraction = (this.recipe as IRecipeRes)?.id
-            ? 'update'
-            : 'create';
-        this.initUserInteraction();
+        this.userIteraction$ = this.getUserInteraction();
     }
 
-    private initUserInteraction(): void {
-        this.userIteraction$ = this.userIteractionSubj.asObservable().pipe(
-            distinctUntilChanged(),
-            tap((action) => (this.currInteraction = action)),
-            switchMap((action: RecipeUserInteractionType) => {
-                switch (action) {
-                    case 'create':
-                        return this.recipeService.create(
-                            this.recipe as RecipeCreateItem,
-                        );
-                    case 'update':
-                        return this.recipeService.update(
-                            this.id,
-                            this.recipe as RecipeUpdateItem,
-                        );
+    protected onButClick(action: RecipeUserInteractionType) {
+        this.userIteractionSubj.next(action);
+    }
+
+    private getUserInteraction(): Observable<IRecipeRes> {
+        return this.userIteractionSubj.asObservable().pipe(
+            exhaustMap((action: RecipeUserInteractionType) => {
+                if (!this.recipe) {
+                    return EMPTY;
                 }
-            }),
-            tap(() => {
-                this.router.navigate(['/recipes'], {
-                    queryParams: this.paginationService.prevReqMetaData(),
-                    queryParamsHandling: 'merge',
-                });
-                this.alertService.showAlert({
-                    alert: `The recipe was successfully ${this.currInteraction}d!`,
-                    type: 'success',
-                });
-            }),
-            catchError((err: HttpErrorResponse) => {
-                console.error('Recipe operation failed:', err);
-                this.initUserInteraction();
-                return EMPTY;
+                this.currInteraction = action;
+
+                return this.getRequest(action).pipe(
+                    tap(() => {
+                        this.router.navigate(['/recipes'], {
+                            queryParams:
+                                this.paginationService.prevReqMetaData(),
+                            queryParamsHandling: 'merge',
+                        });
+                        this.alertService.showAlert({
+                            alert: `The recipe was successfully ${this.currInteraction}d!`,
+                            type: 'success',
+                        });
+                    }),
+                    catchError((err: HttpErrorResponse) => {
+                        console.error('Recipe operation failed:', err);
+                        this.alertService.showAlert({
+                            alert: `Something went wrong and the recipe was not ${this.currInteraction}d!`,
+                            type: 'danger',
+                        });
+                        return EMPTY;
+                    }),
+                );
             }),
         );
+    }
+
+    private getRequest(
+        action: RecipeUserInteractionType,
+    ): Observable<IRecipeRes> {
+        switch (action) {
+            case 'create':
+                return this.recipeService.create(
+                    this.recipe as RecipeCreateItem,
+                );
+            case 'update':
+                return this.recipeService.update(
+                    this.id,
+                    this.recipe as RecipeUpdateItem,
+                );
+        }
     }
 }

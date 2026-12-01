@@ -6,7 +6,6 @@ import {
     signalStore,
     withComputed,
     withMethods,
-    withProps,
     withState,
 } from '@ngrx/signals';
 import { rxMethod } from '@ngrx/signals/rxjs-interop';
@@ -22,25 +21,22 @@ import {
 import { AlertService } from '@app/data-access';
 import { RecipeService } from '../../data-access/recipe.service';
 import { IRecipeRes } from '../../utils/recipe.interface';
-import { toObservable } from '@angular/core/rxjs-interop';
 
-interface RecipeDetailState {
+interface IRecipeDetailState {
     currRecipe: IRecipeRes | null;
     error: string | null;
     isLoading: boolean;
     isSaving: boolean;
     showModal: boolean;
-    inputRecipeId: string | null;
 }
 
 export const RecipeDetailStore = signalStore(
-    withState<RecipeDetailState>({
+    withState<IRecipeDetailState>({
         currRecipe: null,
         error: null,
         isLoading: false,
         isSaving: false,
         showModal: false,
-        inputRecipeId: null,
     }),
     withComputed(({ currRecipe }) => ({
         recipeId: computed(() => currRecipe()?.id ?? null),
