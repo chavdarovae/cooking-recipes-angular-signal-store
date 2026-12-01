@@ -8,16 +8,7 @@ import {
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
-import {
-    catchError,
-    distinctUntilChanged,
-    EMPTY,
-    exhaustMap,
-    Observable,
-    Subject,
-    switchMap,
-    tap,
-} from 'rxjs';
+import { catchError, EMPTY, exhaustMap, Observable, Subject, tap } from 'rxjs';
 import { HttpErrorResponse } from '@angular/common/http';
 import { InputFieldComponent, InputSelectComponent } from '@app/ui';
 import { IAccount, IUserRes, UserRolesEnum } from '@app/utils';
@@ -119,15 +110,14 @@ export class UserCreateEditComponent implements OnInit {
     private getRequest(action: UserInteractionType): Observable<IAccount> {
         switch (action) {
             case 'create':
-                return this.userService.createAccount(
-                    this.user as UserCreateItem,
-                );
+                return this.userService.create(this.user as UserCreateItem);
             case 'update':
-                return this.userService.updateAccount(
+                return this.userService.update(
+                    (this.user as UserUpdateItem)!.id,
                     this.user as UserUpdateItem,
                 );
             case 'delete':
-                return this.userService.deleteAccount(this.id);
+                return this.userService.delete(this.id);
         }
     }
 }

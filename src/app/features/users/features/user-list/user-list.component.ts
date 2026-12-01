@@ -87,7 +87,7 @@ export class UserListComponent {
             patchState(this.state, { error: null, isLoading: true });
             this.paginationService.persistMetaData(query);
         }),
-        switchMap((query: UserQuery) => this.getAllAccounts(query)),
+        switchMap((query: UserQuery) => this.getAll(query)),
     );
 
     // auxiliary variables
@@ -121,8 +121,8 @@ export class UserListComponent {
         });
     }
 
-    private getAllAccounts(query: UserQuery): Observable<IAccount[]> {
-        return this.userService.getAllAccounts(query).pipe(
+    private getAll(query: UserQuery): Observable<IAccount[]> {
+        return this.userService.getAll(query).pipe(
             tap((userRes: IGenericListRes<IAccount>) =>
                 patchState(this.state, {
                     userRes,
