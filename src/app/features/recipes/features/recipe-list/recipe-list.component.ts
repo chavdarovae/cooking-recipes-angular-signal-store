@@ -27,16 +27,14 @@ import { AuthStore } from '@app/data-access/store/auth.store';
 export class RecipeListComponent implements OnInit {
     // services
     protected authStore = inject(AuthStore);
-    private router = inject(Router);
     private recipeListStore = inject(RecipeListStore);
-    private activatedRoute = inject(ActivatedRoute);
+    private route = inject(ActivatedRoute);
+    private router = inject(Router);
 
     constructor() {}
 
     ngOnInit(): void {
-        this.recipeListStore.subscribeToRouteChanges(
-            this.activatedRoute.queryParamMap,
-        );
+        this.recipeListStore.subscribeToRouteChanges(this.route.queryParamMap);
         this.recipeListStore.loadRecipeList(this.recipeListStore.query());
     }
 

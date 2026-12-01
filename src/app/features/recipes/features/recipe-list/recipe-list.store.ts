@@ -54,7 +54,7 @@ export const RecipeListStore = signalStore(
                 pipe(
                     tap((query) => {
                         patchState(store, { error: null, isLoading: true });
-                        paginationService.persisitMedaData(query);
+                        paginationService.persistMetaData(query);
                     }),
                     switchMap((query) => recipeService.getAll(query)),
                     tap((recipeRes) =>

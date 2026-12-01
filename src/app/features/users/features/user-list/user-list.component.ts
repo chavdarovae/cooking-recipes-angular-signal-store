@@ -1,24 +1,50 @@
 import {
     Component,
     computed,
-    effect,
     inject,
     Signal,
     ChangeDetectionStrategy,
+    OnInit,
+    effect,
 } from '@angular/core';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, ParamMap, Router, RouterLink } from '@angular/router';
 import {
     InputFieldComponent,
     InputSelectComponent,
     PaginationComponent,
 } from '@app/ui';
 import { NgForm } from '@angular/forms';
-import { IAccount, IGenericListRes, UserRolesEnum } from '@app/utils';
-import { toSignal } from '@angular/core/rxjs-interop';
+import {
+    IAccount,
+    IGenericListRes,
+    IMetaDataListRes,
+    UserRolesEnum,
+} from '@app/utils';
+import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { UserCradComponent } from '../../ui/user-card/user-card.component';
 import { UserQuery } from '../../utils/user.models';
 import { UserService } from '../../data-access/user.service';
 import { PaginationService } from '@app/data-access';
+import { patchState, signalState } from '@ngrx/signals';
+import { catchError, EMPTY, map, switchMap, tap } from 'rxjs';
+import { AsyncPipe } from '@angular/common';
+
+interface UserListState {
+    userRes: IGenericListRes<IAccount>;
+    error: string | null;
+    isLoading: boolean;
+    queryParams: ParamMap | undefined;
+}
+
+const initialState: UserListState = {
+    userRes: {
+        data: [] as IAccount[],
+        metaData: {} as IMetaDataListRes,
+    },
+    error: null,
+    isLoading: false,
+    queryParams: undefined,
+};
 
 @Component({
     selector: 'rcp-user-list',
@@ -30,26 +56,25 @@ import { PaginationService } from '@app/data-access';
         InputSelectComponent,
         PaginationComponent,
         UserCradComponent,
+        AsyncPipe,
     ],
     changeDetection: ChangeDetectionStrategy.OnPush,
     providers: [NgForm],
 })
 export class UserListComponent {
     // services
+    private paginationService = inject(PaginationService<UserQuery>);
     private userService = inject(UserService);
     private route = inject(ActivatedRoute);
     private router = inject(Router);
-    private paginationService = inject(PaginationService<UserQuery>);
 
-    // main entity
-    accountsResSig: Signal<IGenericListRes<IAccount>> =
-        this.userService.accountsSig;
+    // state
+    protected state = signalState(initialState);
 
-    // auxiliary variables
-    queryParam = toSignal(this.route.queryParamMap);
-
-    query = computed(() => {
-        const qp = this.queryParam();
+    // computed
+    private readonly queryParams = toSignal(this.route.queryParamMap);
+    protected query: Signal<UserQuery> = computed(() => {
+        const qp = this.state.queryParams();
         return new UserQuery(
             qp?.get('search') ?? undefined,
             qp?.get('role') ?? undefined,
@@ -58,24 +83,40 @@ export class UserListComponent {
             qp?.get('sort') ?? undefined,
         );
     });
-    userRolesEnum = UserRolesEnum;
+    protected userList$ = toObservable(this.query).pipe(
+        tap((query: UserQuery) => {
+            patchState(this.state, { error: null, isLoading: true });
+            this.paginationService.persistMetaData(query);
+        }),
+        switchMap((query) =>
+            this.userService.getAllAccounts(query).pipe(
+                tap((userRes: IGenericListRes<IAccount>) =>
+                    patchState(this.state, {
+                        userRes,
+                        error: null,
+                        isLoading: false,
+                    }),
+                ),
+                map((userRes: IGenericListRes<IAccount>) => userRes.data),
+                catchError((err) => {
+                    patchState(this.state, {
+                        error: err,
+                        isLoading: false,
+                    });
+                    return EMPTY;
+                }),
+            ),
+        ),
+    );
+
+    // auxiliary variables
+    protected readonly userRolesEnum = UserRolesEnum;
 
     constructor() {
-        let lastQueryJson = '';
-
-        effect(
-            () => {
-                const query = this.query();
-                const currentJson = JSON.stringify(query);
-
-                if (currentJson === lastQueryJson) return;
-                lastQueryJson = currentJson;
-
-                this.userService.relaodAccountList(query);
-                this.paginationService.persisitMedaData(query);
-            },
-            { allowSignalWrites: true },
-        );
+        // this.paginationService.init('userListMetaData');
+        effect(() => {
+            patchState(this.state, { queryParams: this.queryParams() });
+        });
     }
 
     onSearchChanged(search: string) {
@@ -88,14 +129,14 @@ export class UserListComponent {
     onRoleChanged(role: string) {
         this.router.navigate([], {
             queryParams: { role, page: 1 },
-            queryParamsHandling: 'merge', // keeps existing params
+            queryParamsHandling: 'merge',
         });
     }
 
     onPagingChange(paging: { page: number; pageSize: number }) {
         this.router.navigate([], {
             queryParams: paging,
-            queryParamsHandling: 'merge', // keeps existing params
+            queryParamsHandling: 'merge',
         });
     }
 }
