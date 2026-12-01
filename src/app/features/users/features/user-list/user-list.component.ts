@@ -18,7 +18,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { UserCradComponent } from '../../ui/user-card/user-card.component';
 import { UserQuery } from '../../utils/user.models';
 import { UserService } from '../../data-access/user.service';
-import { PaginationStore } from '@app/data-access/store/pagination.store';
+import { PaginationService } from '@app/data-access';
 
 @Component({
     selector: 'rcp-user-list',
@@ -39,7 +39,7 @@ export class UserListComponent {
     private userService = inject(UserService);
     private route = inject(ActivatedRoute);
     private router = inject(Router);
-    private paginationStore = inject(PaginationStore<UserQuery>);
+    private paginationService = inject(PaginationService<UserQuery>);
 
     // main entity
     accountsResSig: Signal<IGenericListRes<IAccount>> =
@@ -72,7 +72,7 @@ export class UserListComponent {
                 lastQueryJson = currentJson;
 
                 this.userService.relaodAccountList(query);
-                this.paginationStore.persisitMetaData(query);
+                this.paginationService.persisitMedaData(query);
             },
             { allowSignalWrites: true },
         );

@@ -4,8 +4,8 @@ import { Injectable, WritableSignal, computed, signal } from '@angular/core';
     providedIn: 'root',
 })
 export class LoaderService {
-    private _isLoading: WritableSignal<boolean> = signal(false);
-    isLoadingSn = computed(() => this._isLoading());
+    private _isLoading = signal<boolean>(false);
+    isLoading = computed(() => this._isLoading());
 
     showLoader() {
         this._isLoading.set(true);

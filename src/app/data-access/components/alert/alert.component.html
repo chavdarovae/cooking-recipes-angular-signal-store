@@ -1,8 +1,8 @@
-@if (alertService.alertSig()) {
+@if (alertService.alert()) {
     <div
-        [class]="'messages ' + alertService.alertSig()?.type"
+        [class]="'messages ' + alertService.alert()?.type"
         data-testid="alertBox">
-        <span>{{ alertService.alertSig()?.alert }}</span>
+        <span>{{ alertService.alert()?.alert }}</span>
         <span
             class="icon icon--clickable fa-solid fa-xmark"
             (click)="alertService.clearAlerts()"

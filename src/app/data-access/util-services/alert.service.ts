@@ -1,6 +1,4 @@
-import { Injectable } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { Subject } from 'rxjs';
+import { computed, Injectable, signal } from '@angular/core';
 
 type AlertType = 'danger' | 'warning' | 'info' | 'success';
 interface IAlert {
@@ -12,14 +10,12 @@ interface IAlert {
     providedIn: 'root',
 })
 export class AlertService {
-    private alertSubject = new Subject<IAlert | null>();
-    alertSig = toSignal(this.alertSubject.asObservable(), {
-        initialValue: null,
-    });
+    private _alert = signal<IAlert | null>(null);
+    alert = computed(() => this._alert());
 
     showAlert(alertItem: IAlert) {
         this.clearAlerts();
-        this.alertSubject.next(alertItem);
+        this._alert.set(alertItem);
 
         switch (alertItem.type) {
             case 'success':
@@ -36,6 +32,6 @@ export class AlertService {
     }
 
     clearAlerts() {
-        this.alertSubject.next(null);
+        this._alert.set(null);
     }
 }
