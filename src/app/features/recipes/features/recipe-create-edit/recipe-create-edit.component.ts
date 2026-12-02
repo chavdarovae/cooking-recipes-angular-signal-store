@@ -13,7 +13,11 @@ import { AlertService, PaginationService } from '@app/data-access';
 import { catchError, EMPTY, exhaustMap, Observable, Subject, tap } from 'rxjs';
 import { HttpErrorResponse } from '@angular/common/http';
 import { RecipeService } from '../../data-access/recipe.service';
-import { RecipeCreateItem, RecipeUpdateItem } from '../../utils/recipe.models';
+import {
+    RecipeCreateEditModel,
+    RecipeCreateItem,
+    RecipeUpdateItem,
+} from '../../utils/recipe.models';
 import { IRecipeRes } from '../../utils/recipe.interface';
 
 type RecipeInteractionType = 'create' | 'update';
@@ -38,6 +42,12 @@ export class RecipeCreateEditComponent implements OnInit {
     protected paginationService = inject(PaginationService);
     private router = inject(Router);
 
+    // implicit input from routing
+    @Input() id!: string;
+
+    // main entity
+    protected recipe!: RecipeCreateEditModel;
+
     // user interaction
     private readonly userIteractionSubj: Subject<RecipeInteractionType> =
         new Subject();
@@ -45,23 +55,10 @@ export class RecipeCreateEditComponent implements OnInit {
     private currInteraction!: RecipeInteractionType;
     protected allowedInteraction!: RecipeInteractionType;
 
-    // main entity
-    protected recipe!: IRecipeRes | RecipeCreateItem | RecipeUpdateItem;
-
-    // implicit input from routing
-    @Input() id!: string;
-
     ngOnInit(): void {
         const stateRecipe = history.state?.['recipe'];
-
-        if (stateRecipe) {
-            this.recipe = new RecipeUpdateItem(stateRecipe);
-            this.allowedInteraction = 'update';
-        } else if (this.id === 'add-new-entity') {
-            this.recipe = new RecipeCreateItem();
-            this.allowedInteraction = 'create';
-        }
-
+        this.recipe = new RecipeCreateEditModel(stateRecipe);
+        this.allowedInteraction = stateRecipe ? 'update' : 'create';
         this.userIteraction$ = this.getUserInteraction();
     }
 
@@ -105,13 +102,11 @@ export class RecipeCreateEditComponent implements OnInit {
     private getRequest(action: RecipeInteractionType): Observable<IRecipeRes> {
         switch (action) {
             case 'create':
-                return this.recipeService.create(
-                    this.recipe as RecipeCreateItem,
-                );
+                return this.recipeService.create(this.recipe.toCreateDTO());
             case 'update':
                 return this.recipeService.update(
                     this.id,
-                    this.recipe as RecipeUpdateItem,
+                    this.recipe.toUpdateDTO(),
                 );
         }
     }

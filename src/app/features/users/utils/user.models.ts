@@ -1,4 +1,4 @@
-import { IUserRes, UserRolesEnum } from '@app/utils';
+import { IAccount, IUserRes, UserRolesEnum } from '@app/utils';
 import { MetaDataReqModel } from '@app/utils/models/generic.models';
 import { IUserCreateDTO, IUserUpdateDTO } from './user.interface';
 
@@ -33,6 +33,15 @@ export class UserCreateEditModel {
             email: this.email,
             role: this.role,
         };
+    }
+
+    static fromAccountDTO(account: IAccount): UserCreateEditModel {
+        const user = new UserCreateEditModel();
+        user.id = account.id;
+        user.username = account.username;
+        user.email = account.email;
+        user.role = account.role;
+        return user;
     }
 }
 

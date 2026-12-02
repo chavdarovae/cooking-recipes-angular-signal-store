@@ -12,7 +12,7 @@ import { IRecipeRes } from '../../utils/recipe.interface';
 import { RecipeQuery } from '../../utils/recipe.models';
 import { FormsModule } from '@angular/forms';
 import { InputFieldComponent, InputSelectComponent } from '@app/ui';
-import { UserUpdateItem } from '@app/features/users/utils/user.models';
+import { UserCreateEditModel } from '@app/features/users/utils/user.models';
 import { AuthStore } from '@app/data-access/store/auth.store';
 
 @Component({
@@ -33,7 +33,7 @@ export class RecipesAccountComponent implements OnInit {
     authStore = inject(AuthStore);
 
     // main entities
-    user = new UserUpdateItem(this.authStore.currUser()!);
+    user = UserCreateEditModel.fromAccountDTO(this.authStore.currUser()!);
     ownRecipesResSig: Signal<IGenericListRes<IRecipeRes>> =
         this.recipeService.recipesSig;
 

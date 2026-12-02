@@ -2,13 +2,13 @@ import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { filter, Observable, shareReplay, Subject, switchMap } from 'rxjs';
-import { IRecipeRes } from '../utils/recipe.interface';
-import { IGenericListRes, IMetaDataListRes } from '@app/utils';
 import {
-    RecipeCreateItem,
-    RecipeUpdateItem,
-    RecipeQuery,
-} from '../utils/recipe.models';
+    IRecipeCreateDTO,
+    IRecipeRes,
+    IRecipeUpdateDTO,
+} from '../utils/recipe.interface';
+import { IGenericListRes, IMetaDataListRes } from '@app/utils';
+import { RecipeQuery } from '../utils/recipe.models';
 import { environment } from '../../../../environments/environment.prod';
 import { UtilService } from '@app/data-access/util-services/util.service';
 
@@ -80,11 +80,11 @@ export class RecipeService {
         });
     }
 
-    create(newRecipe: RecipeCreateItem): Observable<IRecipeRes> {
+    create(newRecipe: IRecipeCreateDTO): Observable<IRecipeRes> {
         return this.http.post<IRecipeRes>(this.accountApi, newRecipe);
     }
 
-    update(id: string, updatedRecipe: RecipeUpdateItem) {
+    update(id: string, updatedRecipe: IRecipeUpdateDTO) {
         return this.http.put<IRecipeRes>(
             `${this.accountApi}/${id}`,
             updatedRecipe,
