@@ -1,7 +1,7 @@
 import { inject, Injectable } from '@angular/core';
 import { CanActivate, Router } from '@angular/router';
 import { AlertService } from '../util-services/alert.service';
-import { AuthStore } from '../store/auth.store';
+import { AuthStore } from '../stores/auth.store';
 
 @Injectable({
     providedIn: 'root',

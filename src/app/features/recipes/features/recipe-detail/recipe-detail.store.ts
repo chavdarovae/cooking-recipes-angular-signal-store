@@ -65,7 +65,7 @@ export const RecipeDetailStore = signalStore(
                             patchState(store, { isLoading: true, error: null }),
                         ),
                         switchMap((id) =>
-                            recipeService.getRecipeById(id).pipe(
+                            recipeService.getById(id).pipe(
                                 tap((recipe) =>
                                     patchState(store, {
                                         currRecipe: recipe,

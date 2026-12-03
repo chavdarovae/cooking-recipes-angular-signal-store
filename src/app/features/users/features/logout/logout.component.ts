@@ -5,7 +5,7 @@ import {
     ChangeDetectionStrategy,
 } from '@angular/core';
 import { Router } from '@angular/router';
-import { AuthStore } from '@app/data-access/store/auth.store';
+import { AuthStore } from '@app/data-access/stores/auth.store';
 
 @Component({
     selector: 'rcp-logout',

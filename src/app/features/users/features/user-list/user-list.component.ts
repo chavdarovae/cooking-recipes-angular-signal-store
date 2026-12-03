@@ -14,7 +14,7 @@ import {
 } from '@app/ui';
 import { NgForm } from '@angular/forms';
 import {
-    IAccount,
+    IAccountRes,
     IGenericListRes,
     IMetaDataListRes,
     UserRolesEnum,
@@ -29,7 +29,7 @@ import { catchError, EMPTY, map, Observable, switchMap, tap } from 'rxjs';
 import { AsyncPipe } from '@angular/common';
 
 interface UserListState {
-    userRes: IGenericListRes<IAccount>;
+    userRes: IGenericListRes<IAccountRes>;
     error: string | null;
     isLoading: boolean;
     queryParams: ParamMap | undefined;
@@ -37,7 +37,7 @@ interface UserListState {
 
 const initialState: UserListState = {
     userRes: {
-        data: [] as IAccount[],
+        data: [] as IAccountRes[],
         metaData: {} as IMetaDataListRes,
     },
     error: null,
@@ -121,16 +121,16 @@ export class UserListComponent {
         });
     }
 
-    private getAll(query: UserQuery): Observable<IAccount[]> {
+    private getAll(query: UserQuery): Observable<IAccountRes[]> {
         return this.userService.getAll(query).pipe(
-            tap((userRes: IGenericListRes<IAccount>) =>
+            tap((userRes: IGenericListRes<IAccountRes>) =>
                 patchState(this.state, {
                     userRes,
                     error: null,
                     isLoading: false,
                 }),
             ),
-            map((userRes: IGenericListRes<IAccount>) => userRes.data),
+            map((userRes: IGenericListRes<IAccountRes>) => userRes.data),
             catchError((err) => {
                 patchState(this.state, {
                     error: err,

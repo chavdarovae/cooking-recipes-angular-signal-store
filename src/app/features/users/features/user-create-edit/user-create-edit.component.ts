@@ -13,7 +13,7 @@ import { Router, RouterModule } from '@angular/router';
 import { catchError, EMPTY, exhaustMap, Observable, Subject, tap } from 'rxjs';
 import { HttpErrorResponse } from '@angular/common/http';
 import { InputFieldComponent, InputSelectComponent } from '@app/ui';
-import { IAccount, UserRolesEnum } from '@app/utils';
+import { IAccountRes, UserRolesEnum } from '@app/utils';
 import { AlertService, PaginationService } from '@app/data-access';
 import { UserCreateEditModel, UserQuery } from '../../utils/user.models';
 import { UserService } from '../../data-access/user.service';
@@ -76,7 +76,7 @@ export class UserCreateEditComponent implements OnInit {
         this.userIteractionSubj.next(action);
     }
 
-    private getUserInteraction(): Observable<IAccount> {
+    private getUserInteraction(): Observable<IAccountRes> {
         return this.userIteractionSubj.asObservable().pipe(
             exhaustMap((action) => {
                 if (!this.user) {
@@ -105,7 +105,7 @@ export class UserCreateEditComponent implements OnInit {
         );
     }
 
-    private getRequest(action: UserInteractionType): Observable<IAccount> {
+    private getRequest(action: UserInteractionType): Observable<IAccountRes> {
         switch (action) {
             case 'create':
                 return this.userService.create(this.user.toCreateDTO());

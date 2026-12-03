@@ -1,7 +1,7 @@
 import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
-import { AuthStore } from '@app/data-access/store/auth.store';
+import { AuthStore } from '@app/data-access/stores/auth.store';
 import { InputFieldComponent } from '@app/ui';
 
 @Component({

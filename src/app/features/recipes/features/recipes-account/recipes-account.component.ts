@@ -1,4 +1,3 @@
-import { AlertService } from './../../../../data-access/util-services/alert.service';
 import {
     Component,
     inject,
@@ -6,23 +5,19 @@ import {
     signal,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import {
-    IAccount,
-    IGenericListRes,
-    IMetaDataListRes,
-    UserRolesEnum,
-} from '@app/utils';
+import { IAccountRes, IGenericListRes, UserRolesEnum } from '@app/utils';
 import { RecipeService } from '../../data-access/recipe.service';
 import { IRecipeRes } from '../../utils/recipe.interface';
 import { RecipeQuery } from '../../utils/recipe.models';
 import { FormsModule } from '@angular/forms';
 import { InputFieldComponent, InputSelectComponent } from '@app/ui';
 import { UserCreateEditModel } from '@app/features/users/utils/user.models';
-import { AuthStore } from '@app/data-access/store/auth.store';
+import { AuthStore } from '@app/data-access/stores/auth.store';
 import { toObservable } from '@angular/core/rxjs-interop';
 import { switchMap, Observable, of, map, catchError } from 'rxjs';
 import { AsyncPipe } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
+import { AlertService } from '@app/data-access';
 
 @Component({
     selector: 'rcp-recipes-account',
@@ -51,7 +46,7 @@ export class RecipesAccountComponent {
     protected ownRecipeList$: Observable<IRecipeRes[]> = toObservable(
         this.authStore.currUser,
     ).pipe(
-        switchMap((ownAccount: IAccount | null | undefined) => {
+        switchMap((ownAccount: IAccountRes | null | undefined) => {
             if (!ownAccount) {
                 return of([] as IRecipeRes[]);
             }

@@ -10,7 +10,7 @@ import {
     FooterComponent,
     HeaderComponent,
 } from './data-access';
-import { AuthStore } from './data-access/store/auth.store';
+import { AuthStore } from './data-access/stores/auth.store';
 
 @Component({
     selector: 'app-root',

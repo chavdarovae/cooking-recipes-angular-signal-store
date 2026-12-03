@@ -13,7 +13,7 @@ import {
     throwError as throwErrorObservable,
 } from 'rxjs';
 import { AlertService } from '../util-services/alert.service';
-import { AuthStore } from '../store/auth.store';
+import { AuthStore } from '../stores/auth.store';
 
 @Injectable()
 export class ErrorCatchingInterceptor implements HttpInterceptor {

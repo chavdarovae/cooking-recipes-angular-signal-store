@@ -9,11 +9,11 @@ import { UserCreateEditModel } from '@app/features/users/utils/user.models';
     providedIn: 'root',
 })
 export class AuthService {
+    // constants
+    private readonly AUTH_BASE_URL = environment.backendUrl + '/api/users';
+
     // services
     private http = inject(HttpClient);
-
-    // auxiliary varibles
-    private readonly AUTH_BASE_URL = environment.backendUrl + '/api/users';
 
     constructor() {}
 

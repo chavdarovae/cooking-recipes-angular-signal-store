@@ -8,7 +8,7 @@ import {
 import { RouterLink } from '@angular/router';
 import { ModalComponent } from '@app/ui';
 import { RecipeQuery } from '../../utils/recipe.models';
-import { AuthStore } from '@app/data-access/store/auth.store';
+import { AuthStore } from '@app/data-access/stores/auth.store';
 import { RecipeDetailStore } from './recipe-detail.store';
 import { PaginationService } from '@app/data-access';
 

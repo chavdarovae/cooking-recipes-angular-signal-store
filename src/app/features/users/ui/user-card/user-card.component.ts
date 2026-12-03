@@ -1,7 +1,7 @@
 import { Component, input, ChangeDetectionStrategy } from '@angular/core';
 import { NgForm } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { IAccount } from '@app/utils';
+import { IAccountRes } from '@app/utils';
 
 @Component({
     selector: 'rcp-user-card',
@@ -12,5 +12,5 @@ import { IAccount } from '@app/utils';
     providers: [NgForm],
 })
 export class UserCradComponent {
-    account = input.required<IAccount>();
+    account = input.required<IAccountRes>();
 }

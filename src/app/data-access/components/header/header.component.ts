@@ -3,7 +3,7 @@ import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { IsAuthorisedDirective } from '../../directives/auth.directive';
 import { IAppMenuItem, ListFilterPipe, MENU_ITEMS } from '@app/utils';
-import { AuthStore } from '@app/data-access/store/auth.store';
+import { AuthStore } from '@app/data-access/stores/auth.store';
 
 @Component({
     selector: 'rcp-header',

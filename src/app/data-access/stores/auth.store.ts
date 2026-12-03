@@ -1,6 +1,5 @@
-import { AuthService } from '@app/data-access/services/auth.service';
+import { AuthService } from '@app/data-access/core-services/auth.service';
 import { inject } from '@angular/core';
-import { IAccount } from '@app/utils';
 import {
     patchState,
     signalStore,
@@ -13,9 +12,10 @@ import { catchError, EMPTY, pipe, switchMap, tap } from 'rxjs';
 import { rxMethod } from '@ngrx/signals/rxjs-interop';
 import { Router } from '@angular/router';
 import { UserCreateEditModel } from '@app/features/users/utils/user.models';
+import { IAccountCreate, IAccountRes } from '@app/utils';
 
 interface AuthStoreState {
-    currUser: IAccount | null | undefined;
+    currUser: IAccountRes | null | undefined;
 }
 
 const initialState: AuthStoreState = {
@@ -28,7 +28,7 @@ export const AuthStore = signalStore(
     withProps(() => ({ CURR_USER_STORAGE_KEY: 'rcpCurrUser' })),
     withMethods(
         (store, authService = inject(AuthService), router = inject(Router)) => {
-            const setCurrUser = (user: IAccount | null) => {
+            const setCurrUser = (user: IAccountRes | null) => {
                 patchState(store, { currUser: user });
                 if (user) {
                     localStorage.setItem(
@@ -45,7 +45,7 @@ export const AuthStore = signalStore(
                     pipe(
                         switchMap(() =>
                             authService.getOwnAccount().pipe(
-                                tap((account: IAccount) =>
+                                tap((account: IAccountRes) =>
                                     setCurrUser(account),
                                 ),
                                 catchError(() => {
@@ -56,11 +56,11 @@ export const AuthStore = signalStore(
                         ),
                     ),
                 ),
-                register: rxMethod<IAccount>(
+                register: rxMethod<IAccountCreate>(
                     pipe(
-                        switchMap((registerData: IAccount) =>
+                        switchMap((registerData: IAccountCreate) =>
                             authService.register(registerData).pipe(
-                                tap((account: IAccount) => {
+                                tap((account: IAccountRes) => {
                                     setCurrUser(account);
                                     router.navigateByUrl('/');
                                 }),
@@ -69,11 +69,11 @@ export const AuthStore = signalStore(
                         ),
                     ),
                 ),
-                login: rxMethod<IAccount>(
+                login: rxMethod<IAccountRes>(
                     pipe(
-                        switchMap((loginData: IAccount) =>
+                        switchMap((loginData: IAccountRes) =>
                             authService.login(loginData).pipe(
-                                tap((account: IAccount) => {
+                                tap((account: IAccountRes) => {
                                     setCurrUser(account);
                                     console.log(store.currUser());
                                     router.navigateByUrl('/');
@@ -104,7 +104,7 @@ export const AuthStore = signalStore(
                     pipe(
                         switchMap((ownAccount: UserCreateEditModel) =>
                             authService.updateOwnAccount(ownAccount).pipe(
-                                tap((account: IAccount) => {
+                                tap((account: IAccountRes) => {
                                     setCurrUser(account);
                                 }),
                                 catchError(() => EMPTY),
@@ -123,7 +123,9 @@ export const AuthStore = signalStore(
             }
 
             try {
-                const storedCurrUser = JSON.parse(rawUser) as IAccount | null;
+                const storedCurrUser = JSON.parse(
+                    rawUser,
+                ) as IAccountRes | null;
                 store.setCurrUser(storedCurrUser);
             } catch {
                 localStorage.removeItem(store.CURR_USER_STORAGE_KEY);

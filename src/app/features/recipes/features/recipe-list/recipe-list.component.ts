@@ -11,7 +11,7 @@ import { InputFieldComponent, PaginationComponent } from '@app/ui';
 import { NgForm } from '@angular/forms';
 import { ActivatedRoute, ParamMap, Router, RouterLink } from '@angular/router';
 import { RecipeCardComponent } from '../../ui/recipe-card/recipe-card.component';
-import { AuthStore } from '@app/data-access/store/auth.store';
+import { AuthStore } from '@app/data-access/stores/auth.store';
 import { PaginationService } from '@app/data-access';
 import { RecipeQuery } from '../../utils/recipe.models';
 import { IGenericListRes, IMetaDataListRes } from '@app/utils';
