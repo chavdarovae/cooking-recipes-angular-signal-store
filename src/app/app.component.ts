@@ -20,6 +20,7 @@ import { AuthStore } from './data-access/stores/auth.store';
     imports: [RouterOutlet, HeaderComponent, FooterComponent, AlertComponent],
 })
 export class AppComponent implements OnInit {
+    // services
     protected authStore = inject(AuthStore);
 
     ngOnInit(): void {

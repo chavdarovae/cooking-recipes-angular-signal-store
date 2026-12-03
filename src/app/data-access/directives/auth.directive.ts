@@ -16,9 +16,10 @@ export class IsAuthorisedDirective {
     // services
     private elementRef = inject(ElementRef);
     private renderer = inject(Renderer2);
+
     // directive inputs
-    appIsAuthorised = input.required<UserRolesEnum[]>();
-    role = input<UserRolesEnum>();
+    readonly appIsAuthorised = input.required<UserRolesEnum[]>();
+    readonly role = input<UserRolesEnum>();
 
     constructor() {
         effect(() => {

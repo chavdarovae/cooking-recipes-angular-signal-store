@@ -10,6 +10,7 @@ import { LoaderService } from '../util-services/loader-service';
 
 @Injectable()
 export class LoaderInterceptor implements HttpInterceptor {
+    // services
     private loaderService = inject(LoaderService);
 
     intercept(

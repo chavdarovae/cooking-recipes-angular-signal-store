@@ -10,6 +10,7 @@ import { Observable } from 'rxjs';
 
 @Injectable()
 export class AuthInterceptor implements HttpInterceptor {
+    // services
     private tokenService = inject(HttpXsrfTokenExtractor);
 
     intercept(

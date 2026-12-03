@@ -17,6 +17,7 @@ import { AuthStore } from '../stores/auth.store';
 
 @Injectable()
 export class ErrorCatchingInterceptor implements HttpInterceptor {
+    // services
     private alertService = inject(AlertService);
     private authStore = inject(AuthStore);
     private router = inject(Router);
