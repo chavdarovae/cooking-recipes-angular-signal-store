@@ -1,3 +1,4 @@
+import { IUserUpdateDTO, IUserCreateDTO } from './../utils/user.interface';
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
@@ -5,7 +6,6 @@ import { IAccount, IGenericListRes } from '@app/utils';
 import { UserQuery } from '@app/features/users/utils/user.models';
 import { environment } from '../../../../environments/environment.prod';
 import { UtilService } from '@app/data-access/util-services/util.service';
-import { IUserCreateDTO, IUserUpdateDTO } from '../utils/user.interface';
 
 @Injectable({
     providedIn: 'root',

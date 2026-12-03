@@ -16,11 +16,12 @@ import { UtilService } from '@app/data-access/util-services/util.service';
     providedIn: 'root',
 })
 export class RecipeService {
+    // constatns
+    private readonly ACCOUNT_API_URL = environment.backendUrl + '/api/recipes';
+
+    // services
     private http = inject(HttpClient);
     private utilService = inject(UtilService);
-
-    //auxiliary variables
-    accountApi = environment.backendUrl + '/api/recipes';
 
     // service state recipe list
     private relaodRecipesSubj: Subject<RecipeQuery> = new Subject();
@@ -34,7 +35,7 @@ export class RecipeService {
                     );
 
                 return this.http.get<IGenericListRes<IRecipeRes>>(
-                    this.accountApi,
+                    this.ACCOUNT_API_URL,
                     { params },
                 );
             }),
@@ -54,7 +55,7 @@ export class RecipeService {
         .pipe(
             filter((id: string) => !!id),
             switchMap((id: string) =>
-                this.http.get<IRecipeRes>(`${this.accountApi}/${id}`),
+                this.http.get<IRecipeRes>(`${this.ACCOUNT_API_URL}/${id}`),
             ),
         );
     selectedRecipeSig = toSignal(this.selectedRecipe$, { initialValue: null });
@@ -67,35 +68,40 @@ export class RecipeService {
         this.selectedRecipeSubj.next(id);
     }
 
-    getRecipeById(id: string): Observable<IRecipeRes> {
-        return this.http.get<IRecipeRes>(`${this.accountApi}/${id}`);
-    }
-
-    getAllRecipes(query: RecipeQuery): Observable<IGenericListRes<IRecipeRes>> {
+    getAll(query: RecipeQuery): Observable<IGenericListRes<IRecipeRes>> {
         const params =
             this.utilService.transformQueryIntoParams<RecipeQuery>(query);
 
-        return this.http.get<IGenericListRes<IRecipeRes>>(this.accountApi, {
-            params,
-        });
+        return this.http.get<IGenericListRes<IRecipeRes>>(
+            this.ACCOUNT_API_URL,
+            {
+                params,
+            },
+        );
+    }
+
+    getRecipeById(id: string): Observable<IRecipeRes> {
+        return this.http.get<IRecipeRes>(`${this.ACCOUNT_API_URL}/${id}`);
     }
 
     create(newRecipe: IRecipeCreateDTO): Observable<IRecipeRes> {
-        return this.http.post<IRecipeRes>(this.accountApi, newRecipe);
+        return this.http.post<IRecipeRes>(this.ACCOUNT_API_URL, newRecipe);
     }
 
     update(id: string, updatedRecipe: IRecipeUpdateDTO) {
         return this.http.put<IRecipeRes>(
-            `${this.accountApi}/${id}`,
+            `${this.ACCOUNT_API_URL}/${id}`,
             updatedRecipe,
         );
     }
 
     recommend(id?: string) {
-        return this.http.get<IRecipeRes>(`${this.accountApi}/${id}/recommend`);
+        return this.http.get<IRecipeRes>(
+            `${this.ACCOUNT_API_URL}/${id}/recommend`,
+        );
     }
 
     delete(id?: string) {
-        return this.http.delete<any>(`${this.accountApi}/${id}`);
+        return this.http.delete<any>(`${this.ACCOUNT_API_URL}/${id}`);
     }
 }

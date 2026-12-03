@@ -81,7 +81,7 @@ export class RecipeListComponent {
             patchState(this.state, { error: null, isLoading: true });
             this.paginationService.persistMetaData(query);
         }),
-        switchMap((query: RecipeQuery) => this.getAllRecipes(query)),
+        switchMap((query: RecipeQuery) => this.getAll(query)),
     );
 
     constructor() {
@@ -105,8 +105,8 @@ export class RecipeListComponent {
         });
     }
 
-    private getAllRecipes(query: RecipeQuery) {
-        return this.recipeService.getAllRecipes(query).pipe(
+    private getAll(query: RecipeQuery) {
+        return this.recipeService.getAll(query).pipe(
             tap((recipeRes: IGenericListRes<IRecipeRes>) =>
                 patchState(this.state, {
                     recipeRes,

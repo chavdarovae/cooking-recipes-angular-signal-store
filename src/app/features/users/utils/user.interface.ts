@@ -1,24 +1,14 @@
-import {
-    IUserRes,
-    UserCreateType,
-    UserRolesEnum,
-    UserUpdateType,
-} from '@app/utils';
+import { UserRolesEnum } from '@app/utils';
 
-export interface IUserWithPassword extends IUserRes {
-    password?: string; // new property
-}
-
-export interface IUserCreateDTO extends UserCreateType {
-    username: string;
-    email: string;
-    password: string;
-    role: UserRolesEnum;
-}
-
-export interface IUserUpdateDTO extends UserUpdateType {
+export interface IUserRes {
     id: string;
     username: string;
     email: string;
     role: UserRolesEnum;
 }
+
+export interface IUserCreateDTO extends Omit<IUserRes, 'id'> {
+    password: string;
+}
+
+export type IUserUpdateDTO = IUserRes;

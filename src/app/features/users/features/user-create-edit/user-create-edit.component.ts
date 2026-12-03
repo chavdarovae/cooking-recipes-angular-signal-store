@@ -13,10 +13,11 @@ import { Router, RouterModule } from '@angular/router';
 import { catchError, EMPTY, exhaustMap, Observable, Subject, tap } from 'rxjs';
 import { HttpErrorResponse } from '@angular/common/http';
 import { InputFieldComponent, InputSelectComponent } from '@app/ui';
-import { IAccount, IUserRes, UserRolesEnum } from '@app/utils';
+import { IAccount, UserRolesEnum } from '@app/utils';
 import { AlertService, PaginationService } from '@app/data-access';
 import { UserCreateEditModel, UserQuery } from '../../utils/user.models';
 import { UserService } from '../../data-access/user.service';
+import { IUserRes } from '../../utils/user.interface';
 
 type UserInteractionType = 'update' | 'delete' | 'create';
 

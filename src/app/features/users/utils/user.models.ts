@@ -1,27 +1,27 @@
-import { IAccount, IUserRes, UserRolesEnum } from '@app/utils';
+import { IAccountRes, UserRolesEnum } from '@app/utils';
 import { MetaDataReqModel } from '@app/utils/models/generic.models';
-import { IUserCreateDTO, IUserUpdateDTO } from './user.interface';
+import { IUserUpdateDTO, IUserCreateDTO, IUserRes } from './user.interface';
 
 export class UserCreateEditModel {
     id?: string;
-    username: string;
-    email: string;
-    role: UserRolesEnum;
+    username?: string;
+    email?: string;
+    role?: UserRolesEnum;
     password?: string;
 
     constructor(user?: IUserRes) {
         const { id, username, email, role } = user ?? {};
-        this.id = id ?? '';
-        this.username = username ?? '';
-        this.email = email ?? '';
+        this.id = id;
+        this.username = username;
+        this.email = email;
         this.role = role ?? UserRolesEnum.GUEST;
     }
 
     toCreateDTO(): IUserCreateDTO {
         return {
-            username: this.username,
-            email: this.email,
-            role: this.role,
+            username: this.username!,
+            email: this.email!,
+            role: this.role!,
             password: this.password!,
         };
     }
@@ -29,13 +29,13 @@ export class UserCreateEditModel {
     toUpdateDTO(): IUserUpdateDTO {
         return {
             id: this.id!,
-            username: this.username,
-            email: this.email,
-            role: this.role,
+            username: this.username!,
+            email: this.email!,
+            role: this.role!,
         };
     }
 
-    static fromAccountDTO(account: IAccount): UserCreateEditModel {
+    static fromAccountDTO(account: IAccountRes): UserCreateEditModel {
         const user = new UserCreateEditModel();
         user.id = account.id;
         user.username = account.username;

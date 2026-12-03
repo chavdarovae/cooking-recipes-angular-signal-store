@@ -30,14 +30,14 @@ import {
     ],
     templateUrl: './input-field.component.html',
     styleUrl: './input-field.component.scss',
-    changeDetection: ChangeDetectionStrategy.OnPush
+    changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class InputFieldComponent implements AfterViewInit {
     @Input() isTypeAhead!: boolean;
     @Input() isDisabled!: boolean;
     @Input() label!: string;
     @Input() modelName!: string;
-    @Input() inpValue!: string;
+    @Input() inpValue!: string | null | undefined;
     @Input() isRequired!: boolean;
     @Input() minLength!: number;
     @Input() maxLength!: number;

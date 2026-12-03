@@ -12,7 +12,7 @@ import {
 import { catchError, EMPTY, pipe, switchMap, tap } from 'rxjs';
 import { rxMethod } from '@ngrx/signals/rxjs-interop';
 import { Router } from '@angular/router';
-import { UserUpdateItem } from '@app/features/users/utils/user.models';
+import { UserCreateEditModel } from '@app/features/users/utils/user.models';
 
 interface AuthStoreState {
     currUser: IAccount | null | undefined;
@@ -100,9 +100,9 @@ export const AuthStore = signalStore(
                         ),
                     ),
                 ),
-                updateOwnAccount: rxMethod<UserUpdateItem>(
+                updateOwnAccount: rxMethod<UserCreateEditModel>(
                     pipe(
-                        switchMap((ownAccount: UserUpdateItem) =>
+                        switchMap((ownAccount: UserCreateEditModel) =>
                             authService.updateOwnAccount(ownAccount).pipe(
                                 tap((account: IAccount) => {
                                     setCurrUser(account);

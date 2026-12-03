@@ -1,10 +1,9 @@
 import { HttpClient } from '@angular/common/http';
-import { computed, inject, Injectable, signal } from '@angular/core';
-import { first, Observable, shareReplay, Subject, switchMap } from 'rxjs';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { IAccount } from '@app/utils';
-import { UserUpdateItem } from '@app/features/users/utils/user.models';
+import { inject, Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
+import { IAccountCreate, IAccountLogin, IAccountRes } from '@app/utils';
 import { environment } from '../../../environments/environment.prod';
+import { UserCreateEditModel } from '@app/features/users/utils/user.models';
 
 @Injectable({
     providedIn: 'root',
@@ -18,32 +17,32 @@ export class AuthService {
 
     constructor() {}
 
-    register(registerData: IAccount): Observable<IAccount> {
-        return this.http.post<IAccount>(
+    register(registerData: IAccountCreate): Observable<IAccountRes> {
+        return this.http.post<IAccountRes>(
             this.AUTH_BASE_URL + '/register',
             registerData,
         );
     }
 
-    login(loginData: IAccount): Observable<IAccount> {
-        return this.http.post<IAccount>(
+    login(loginData: IAccountLogin): Observable<IAccountRes> {
+        return this.http.post<IAccountRes>(
             this.AUTH_BASE_URL + '/login',
             loginData,
         );
     }
 
     logout(): Observable<any> {
-        return this.http.get<IAccount>(this.AUTH_BASE_URL + '/logout');
+        return this.http.get<any>(this.AUTH_BASE_URL + '/logout');
     }
 
-    getOwnAccount(): Observable<IAccount> {
-        return this.http.get<IAccount>(this.AUTH_BASE_URL + '/ownAccount');
+    getOwnAccount(): Observable<IAccountRes> {
+        return this.http.get<IAccountRes>(this.AUTH_BASE_URL + '/ownAccount');
     }
 
-    updateOwnAccount(ownAccount: UserUpdateItem): Observable<IAccount> {
-        return this.http.put<IAccount>(
+    updateOwnAccount(ownAccount: UserCreateEditModel): Observable<IAccountRes> {
+        return this.http.put<IAccountRes>(
             this.AUTH_BASE_URL + '/ownAccount',
-            ownAccount,
+            ownAccount.toUpdateDTO(),
         );
     }
 }
