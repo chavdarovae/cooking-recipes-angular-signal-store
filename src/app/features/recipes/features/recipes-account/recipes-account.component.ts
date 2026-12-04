@@ -52,6 +52,9 @@ export class RecipesAccountComponent {
             }
             const query: RecipeQuery = new RecipeQuery(
                 undefined,
+                undefined,
+                undefined,
+                undefined,
                 ownAccount?.id,
             );
             return this.recipeService.getAll(query).pipe(

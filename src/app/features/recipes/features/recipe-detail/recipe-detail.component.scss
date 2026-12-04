@@ -24,12 +24,44 @@
 
     &__block {
         width: 100%;
+        height: 100%;
         aspect-ratio: 1;
         overflow: hidden;
+        display: flex;
         position: relative;
+        flex-direction: column;
+
+        .blockContent {
+            display: flex;
+            flex-flow: column nowrap;
+            min-height: 0;
+            padding: 5px 0;
+            border-bottom: 1px solid rgba($color: $text-color-ter, $alpha: 0.6);
+
+
+            h4 {
+                margin-bottom: 15px;
+            }
+
+            p {
+                --scrollbar-border: white;
+                overflow-y: auto;
+            }
+        }
+
+
+        .blockAction {
+            margin-top: auto;
+            min-height: 40px !important;
+            padding-top: 30px;
+        }
 
         @include tablet-landscape {
-            width: calc(0.5 * $width - 0.5 * $gap - $padding);
+            width: calc(0.5 * (100% - 1 * $gap));
+        }
+
+        p {
+            overflow-y: auto;
         }
     }
 

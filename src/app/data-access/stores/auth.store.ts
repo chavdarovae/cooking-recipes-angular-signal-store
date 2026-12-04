@@ -1,8 +1,9 @@
 import { AuthService } from '@app/data-access/core-services/auth.service';
-import { inject } from '@angular/core';
+import { computed, inject } from '@angular/core';
 import {
     patchState,
     signalStore,
+    withComputed,
     withHooks,
     withMethods,
     withProps,
@@ -12,7 +13,7 @@ import { catchError, EMPTY, pipe, switchMap, tap } from 'rxjs';
 import { rxMethod } from '@ngrx/signals/rxjs-interop';
 import { Router } from '@angular/router';
 import { UserCreateEditModel } from '@app/features/users/utils/user.models';
-import { IAccountCreate, IAccountRes } from '@app/utils';
+import { IAccountCreate, IAccountRes, UserRolesEnum } from '@app/utils';
 
 interface AuthStoreState {
     currUser: IAccountRes | null | undefined;
@@ -25,6 +26,11 @@ const initialState: AuthStoreState = {
 export const AuthStore = signalStore(
     { providedIn: 'root' },
     withState(initialState),
+    withComputed((store) => ({
+        isCurrUserGuest: computed(
+            () => store.currUser()?.role === UserRolesEnum.GUEST,
+        ),
+    })),
     withProps(() => ({ CURR_USER_STORAGE_KEY: 'rcpCurrUser' })),
     withMethods(
         (store, authService = inject(AuthService), router = inject(Router)) => {
@@ -39,7 +45,11 @@ export const AuthStore = signalStore(
                     localStorage.removeItem(store.CURR_USER_STORAGE_KEY);
                 }
             };
+            const isCurrUserId = (id: string): boolean => {
+                return store.currUser()?.id === id;
+            };
             return {
+                isCurrUserId,
                 setCurrUser,
                 getOwnAccount: rxMethod<void>(
                     pipe(

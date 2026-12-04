@@ -38,7 +38,7 @@
                         Back to Recipes
                     </button>
 
-                    @if (authStore.currUser()?.id === currRecipe?.owner) {
+                    @if (authStore.isCurrUserId(currRecipe?.owner)) {
                         <button
                             class="danger"
                             (click)="recipeDetailStore.openDeleteModal()">
@@ -50,7 +50,7 @@
                             [state]="{ recipe: currRecipe }">
                             Edit
                         </button>
-                    } @else {
+                    } @else if (authStore.isCurrUserGuest()) {
                         <button
                             class="accent"
                             (click)="recipeDetailStore.recommendRecipe()"
@@ -67,8 +67,8 @@
         }
 
         <rcp-modal
-            [show]="recipeDetailStore.showModal()"
             entity="recipe"
+            [show]="recipeDetailStore.showModal()"
             (close)="onModalClosed($event)"></rcp-modal>
     }
 </div>
