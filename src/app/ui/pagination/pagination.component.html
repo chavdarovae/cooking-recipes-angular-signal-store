@@ -6,7 +6,7 @@
         modelName="pageSize"
         [selectList]="pagingSizeOptions"
         [inpValue]="paging().pageSize"
-        (onSelectChanged)="onPagingChange.emit({ page: 1, pageSize: $event })"></rcp-input-select>
+        (onSelectChanged)="onPagingChange.emit({ page: 1, pageSize: $event! })"></rcp-input-select>
 </div>
 
 <div class="page row row--no-wrap row--centered gap-10">

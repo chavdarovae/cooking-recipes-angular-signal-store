@@ -1,11 +1,11 @@
 @if (label()) {
     <label [for]="modelName()">{{ label() | titlecase }}</label>
 }
-
 <input
     #inpFieldRef
     #inpField="ngModel"
     class="form__control"
+    [ngModel]="inpValue()"
     [id]="modelName()"
     [name]="modelName()"
     [type]="inpType()"
@@ -13,7 +13,6 @@
     [pattern]="pattern()"
     [minlength]="minLength()"
     [maxlength]="maxLength()"
-    [ngModel]="inpValue()"
     (focusin)="onInpFocusedIn.emit(inpField.value)"
     (focusout)="onInpFocusedOut.emit(inpField.value)"
     [required]="isRequired()"

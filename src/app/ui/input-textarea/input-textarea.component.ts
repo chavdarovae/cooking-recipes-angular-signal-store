@@ -4,9 +4,9 @@ import {
     ChangeDetectionStrategy,
     Component,
     ElementRef,
-    EventEmitter,
-    Input,
-    Output,
+    input,
+    model,
+    output,
     ViewChild,
 } from '@angular/core';
 import { ControlContainer, FormsModule, NgForm } from '@angular/forms';
@@ -30,27 +30,27 @@ import {
     ],
     templateUrl: './input-textarea.component.html',
     styleUrl: './input-textarea.component.scss',
-    changeDetection: ChangeDetectionStrategy.OnPush
+    changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class InputTextareaComponent implements AfterViewInit {
-    @Input() isTypeAhead!: boolean;
-    @Input() isDisabled!: boolean;
-    @Input() label!: string;
-    @Input() modelName!: string;
-    @Input() inpValue!: string;
-    @Input() isRequired!: boolean;
-    @Input() minLength!: number;
-    @Input() maxLength!: number;
-    @Input() pattern!: string;
-    @Input() placeholder: string = '';
+    readonly inpValue = model.required<string | null | undefined>();
+    readonly modelName = input.required<string>();
+    readonly isTypeAhead = input<boolean>(false);
+    readonly isDisabled = input<boolean>(false);
+    readonly isRequired = input<boolean>(false);
+    readonly placeholder = input<string>('');
+    readonly label = input<string>();
+    readonly pattern = input<string | RegExp>('');
+    readonly minLength = input<number | null>(null);
+    readonly maxLength = input<number | null>(null);
 
-    @Output() onInpChanged: EventEmitter<string> = new EventEmitter();
-    @Output() onInpFocusedOut: EventEmitter<string> = new EventEmitter();
-    @Output() onInpFocusedIn: EventEmitter<string> = new EventEmitter();
+    readonly onInpChanged = output<string>();
+    readonly onInpFocusedOut = output<string>();
+    readonly onInpFocusedIn = output<string>();
 
     @ViewChild('inpTextareaRef') inpTextareaRef!: ElementRef;
 
-    inputStream$!: Observable<string>;
+    protected inputStream$!: Observable<string>;
 
     ngAfterViewInit(): void {
         if (this.inpTextareaRef?.nativeElement) {
@@ -59,7 +59,7 @@ export class InputTextareaComponent implements AfterViewInit {
                 'keyup',
             ).pipe(
                 map((event: Event) => (event.target as HTMLInputElement).value),
-                debounceTime(this.isTypeAhead ? 300 : 0),
+                debounceTime(this.isTypeAhead() ? 300 : 0),
                 distinctUntilChanged(),
                 tap((value) => this.onInpChanged.emit(value)),
             );

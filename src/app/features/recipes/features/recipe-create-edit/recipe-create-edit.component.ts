@@ -2,7 +2,6 @@ import { CommonModule } from '@angular/common';
 import {
     Component,
     inject,
-    Input,
     OnInit,
     ChangeDetectionStrategy,
     input,
