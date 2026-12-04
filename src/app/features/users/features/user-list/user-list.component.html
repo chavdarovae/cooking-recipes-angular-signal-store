@@ -10,7 +10,7 @@
             inpType="text"
             placeholder="Username or Email"
             [isTypeAhead]="true"
-            [inpValue]="query().search ?? ''"
+            [inpValue]="query().search"
             (onInpChanged)="onSearchChanged($event)"></rcp-input-field>
 
         <rcp-input-select
@@ -19,7 +19,7 @@
             [selectListEnum]="userRolesEnum"
             [inpValue]="query().role"
             [selectEcceptions]="[userRolesEnum.GUEST]"
-            (onSelectChanged)="onRoleChanged($event)"></rcp-input-select>
+            (onSelectChanged)="onRoleChanged($event!)"></rcp-input-select>
     </form>
 
     <div class="card-container">
