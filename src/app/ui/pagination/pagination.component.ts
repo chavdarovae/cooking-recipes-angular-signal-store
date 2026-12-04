@@ -1,10 +1,10 @@
 import { NgClass } from '@angular/common';
 import {
     Component,
-    EventEmitter,
     input,
-    Output,
     ChangeDetectionStrategy,
+    output,
+    computed,
 } from '@angular/core';
 import { InputSelectComponent } from '../input-select/input-select.component';
 import { IMetaDataListRes, PAGINATION } from '@app/utils';
@@ -17,19 +17,23 @@ import { IMetaDataListRes, PAGINATION } from '@app/utils';
     imports: [NgClass, InputSelectComponent],
 })
 export class PaginationComponent {
-    paging = input.required<IMetaDataListRes>();
-    pagingSizeOptions = PAGINATION.pageSizeOptions;
-    @Output() onPagingChange: EventEmitter<{ page: number; pageSize: number }> =
-        new EventEmitter();
+    // inputs
+    readonly paging = input.required<IMetaDataListRes>();
 
-    getMaxCount(): number {
+    // outputs
+    readonly onPagingChange = output<{ page: number; pageSize: number }>();
+
+    // computed
+    protected readonly maxCount = computed<number>(() => {
         return Math.min(
             this.paging().page * this.paging().pageSize,
             this.paging().total,
         );
-    }
-
-    getMinCount(): number {
+    });
+    protected readonly minCount = computed<number>(() => {
         return Math.max((this.paging().page - 1) * this.paging().pageSize, 1);
-    }
+    });
+
+    // auxiliary constants
+    protected readonly pagingSizeOptions = PAGINATION.pageSizeOptions;
 }

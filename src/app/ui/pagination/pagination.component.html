@@ -1,3 +1,7 @@
+@let pageSize = paging().pageSize;
+@let pageNumber = paging().page;
+@let totalPages = paging().total;
+
 <div class="size row row--no-wrap row--centered gap-10">
     <span class="info">Items per page:</span>
 
@@ -5,22 +9,22 @@
         class="w-60 m-0"
         modelName="pageSize"
         [selectList]="pagingSizeOptions"
-        [inpValue]="paging().pageSize"
+        [inpValue]="pageSize"
         (onSelectChanged)="onPagingChange.emit({ page: 1, pageSize: $event! })"></rcp-input-select>
 </div>
 
 <div class="page row row--no-wrap row--centered gap-10">
     <span
         class="btn accent"
-        [ngClass]="{ disabled: getMinCount() === 1 }"
-        (click)="onPagingChange.emit({ page: paging().page - 1, pageSize: paging().pageSize })">
+        [ngClass]="{ disabled: minCount() === 1 }"
+        (click)="onPagingChange.emit({ page: pageNumber - 1, pageSize: pageSize })">
         ❮
     </span>
-    <div class="info w-100">{{ getMinCount() }} - {{ getMaxCount() }} of {{ paging().total }}</div>
+    <div class="info w-100">{{ minCount() }} - {{ maxCount() }} of {{ totalPages }}</div>
     <span
         class="btn accent"
-        [ngClass]="{ disabled: getMaxCount() === paging().total }"
-        (click)="onPagingChange.emit({ page: paging().page + 1, pageSize: paging().pageSize })">
+        [ngClass]="{ disabled: maxCount() === totalPages }"
+        (click)="onPagingChange.emit({ page: pageNumber + 1, pageSize: pageSize })">
         ❯
     </span>
 </div>
