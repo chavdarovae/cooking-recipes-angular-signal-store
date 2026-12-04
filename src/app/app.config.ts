@@ -2,6 +2,7 @@ import {
     ApplicationConfig,
     importProvidersFrom,
     provideZoneChangeDetection,
+    provideZonelessChangeDetection,
 } from '@angular/core';
 import {
     provideRouter,
@@ -25,7 +26,8 @@ import {
 
 export const appConfig: ApplicationConfig = {
     providers: [
-        provideZoneChangeDetection({ eventCoalescing: true }),
+        // provideZoneChangeDetection({ eventCoalescing: true }),
+        provideZonelessChangeDetection(),
         provideRouter(routes, withComponentInputBinding(), withHashLocation()),
         provideHttpClient(withXhr(), withInterceptorsFromDi()),
         {
