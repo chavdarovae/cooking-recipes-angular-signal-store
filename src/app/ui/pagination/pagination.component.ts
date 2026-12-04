@@ -13,7 +13,7 @@ import { IMetaDataListRes, PAGINATION } from '@app/utils';
     selector: 'rcp-pagination',
     templateUrl: './pagination.component.html',
     styleUrl: './pagination.component.scss',
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [NgClass, InputSelectComponent],
 })
 export class PaginationComponent {

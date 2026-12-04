@@ -46,15 +46,18 @@ export class UserCreateEditModel {
 }
 
 export class UserQuery extends MetaDataReqModel {
+    search?: string;
     role?: UserRolesEnum;
+
     constructor(
-        public search?: string,
-        role?: string,
         page?: string | number,
         pageSize?: string | number,
         sort?: string,
+        search?: string,
+        role?: string,
     ) {
         super(page, pageSize, sort);
+        this.search = search;
         this.role = role as UserRolesEnum;
     }
 }

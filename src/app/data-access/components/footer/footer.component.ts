@@ -7,8 +7,8 @@ import { RouterModule } from '@angular/router';
     imports: [RouterModule],
     templateUrl: './footer.component.html',
     styleUrl: './footer.component.scss',
-    changeDetection: ChangeDetectionStrategy.OnPush
+    changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FooterComponent {
-    loaderService = inject(LoaderService);
+    protected loaderService = inject(LoaderService);
 }

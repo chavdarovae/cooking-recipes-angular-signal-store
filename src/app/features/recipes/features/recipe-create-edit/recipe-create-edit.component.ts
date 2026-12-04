@@ -5,6 +5,7 @@ import {
     Input,
     OnInit,
     ChangeDetectionStrategy,
+    input,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
@@ -39,7 +40,7 @@ export class RecipeCreateEditComponent implements OnInit {
     private router = inject(Router);
 
     // implicit input from routing
-    @Input() id!: string;
+    readonly id = input<string>();
 
     // main entity
     protected recipe!: RecipeCreateEditModel;
@@ -101,7 +102,7 @@ export class RecipeCreateEditComponent implements OnInit {
                 return this.recipeService.create(this.recipe.toCreateDTO());
             case 'update':
                 return this.recipeService.update(
-                    this.id,
+                    this.id()!,
                     this.recipe.toUpdateDTO(),
                 );
         }

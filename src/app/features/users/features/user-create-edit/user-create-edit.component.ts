@@ -7,6 +7,7 @@ import {
     ChangeDetectionStrategy,
     signal,
     computed,
+    input,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
@@ -42,7 +43,7 @@ export class UserCreateEditComponent implements OnInit {
     protected paginationService = inject(PaginationService<UserQuery>);
 
     // implicit input from routing
-    @Input() id!: string;
+    readonly id = input<string>();
 
     // main entity
     protected user!: UserCreateEditModel;

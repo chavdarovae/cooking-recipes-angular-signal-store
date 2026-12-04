@@ -8,7 +8,7 @@ import { InputFieldComponent } from '@app/ui';
     selector: 'rcp-register',
     imports: [FormsModule, RouterModule, InputFieldComponent],
     templateUrl: './register.component.html',
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     styleUrl: './register.component.scss',
 })
 export class RegisterComponent {

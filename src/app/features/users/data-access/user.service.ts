@@ -5,7 +5,7 @@ import { Observable } from 'rxjs';
 import { IAccountRes, IGenericListRes } from '@app/utils';
 import { UserQuery } from '@app/features/users/utils/user.models';
 import { environment } from '../../../../environments/environment.prod';
-import { UtilService } from '@app/data-access/util-services/util.service';
+import { MetaDataReqModel } from '@app/utils/models/generic.models';
 
 @Injectable({
     providedIn: 'root',
@@ -17,11 +17,10 @@ export class UserService {
 
     // services
     private http = inject(HttpClient);
-    private utilService = inject(UtilService);
 
     getAll(query: UserQuery): Observable<IGenericListRes<IAccountRes>> {
         const params =
-            this.utilService.transformQueryIntoParams<UserQuery>(query);
+            MetaDataReqModel.transformQueryIntoParams<UserQuery>(query);
         return this.http.get<IGenericListRes<IAccountRes>>(
             this.ACCOUNT_BASE_URL,
             {

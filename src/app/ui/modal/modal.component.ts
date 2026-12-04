@@ -1,9 +1,9 @@
 import {
     ChangeDetectionStrategy,
     Component,
-    EventEmitter,
-    Input,
-    Output,
+    input,
+    model,
+    output,
 } from '@angular/core';
 import { RouterModule } from '@angular/router';
 
@@ -11,16 +11,19 @@ import { RouterModule } from '@angular/router';
     selector: 'rcp-modal',
     templateUrl: './modal.component.html',
     styleUrl: './modal.component.scss',
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [RouterModule],
 })
 export class ModalComponent {
-    @Input() entity!: string;
-    @Input() show: boolean = false;
-    @Output() close = new EventEmitter<boolean>();
+    // inputs
+    readonly entity = input.required<string>();
+    readonly show = model<boolean>(false);
 
-    onClose(confirmation?: boolean) {
+    // output
+    readonly close = output<boolean>();
+
+    protected closeModal(confirmation?: boolean) {
         this.close.emit(!!confirmation);
-        this.show = false;
+        this.show.set(false);
     }
 }

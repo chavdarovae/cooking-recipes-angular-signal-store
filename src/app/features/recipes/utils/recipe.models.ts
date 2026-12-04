@@ -48,13 +48,18 @@ export class RecipeCreateEditModel {
 }
 
 export class RecipeQuery extends MetaDataReqModel {
+    search?: string;
+    owner?: string;
+
     constructor(
-        public search?: string,
-        public owner?: string,
         page?: string | number,
         pageSize?: string | number,
         sort?: string,
+        search?: string,
+        owner?: string,
     ) {
         super(page, pageSize, sort);
+        this.search = search;
+        this.owner = owner;
     }
 }

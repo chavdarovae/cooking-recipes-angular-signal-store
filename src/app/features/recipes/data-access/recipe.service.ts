@@ -9,7 +9,7 @@ import {
 import { IGenericListRes } from '@app/utils';
 import { RecipeQuery } from '../utils/recipe.models';
 import { environment } from '../../../../environments/environment.prod';
-import { UtilService } from '@app/data-access/util-services/util.service';
+import { MetaDataReqModel } from '@app/utils/models/generic.models';
 
 @Injectable({
     providedIn: 'root',
@@ -20,11 +20,10 @@ export class RecipeService {
 
     // services
     private http = inject(HttpClient);
-    private utilService = inject(UtilService);
 
     getAll(query: RecipeQuery): Observable<IGenericListRes<IRecipeRes>> {
         const params =
-            this.utilService.transformQueryIntoParams<RecipeQuery>(query);
+            MetaDataReqModel.transformQueryIntoParams<RecipeQuery>(query);
 
         return this.http.get<IGenericListRes<IRecipeRes>>(
             this.ACCOUNT_API_URL,

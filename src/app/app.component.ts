@@ -16,7 +16,7 @@ import { AuthStore } from './data-access/stores/auth.store';
     selector: 'app-root',
     templateUrl: './app.component.html',
     styleUrl: './app.component.scss',
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [RouterOutlet, HeaderComponent, FooterComponent, AlertComponent],
 })
 export class AppComponent implements OnInit {

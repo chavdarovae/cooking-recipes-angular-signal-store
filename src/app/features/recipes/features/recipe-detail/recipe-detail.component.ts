@@ -18,7 +18,7 @@ export type RecipeUserInteractionType = 'deleteDialog' | 'delete' | 'recommend';
     selector: 'rcp-recipe-detail',
     templateUrl: './recipe-detail.component.html',
     styleUrl: './recipe-detail.component.scss',
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [RouterLink, ModalComponent],
     providers: [RecipeDetailStore],
 })

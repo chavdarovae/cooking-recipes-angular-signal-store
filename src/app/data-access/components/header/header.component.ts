@@ -19,13 +19,15 @@ import { AuthStore } from '@app/data-access/stores/auth.store';
     ],
 })
 export class HeaderComponent {
+    // services
     protected authStore = inject(AuthStore);
 
-    menuItems: IAppMenuItem[] = Object.entries(MENU_ITEMS).map(
-        ([key, value]) => ({ title: key, ...value }),
-    );
+    // auxiliary constats
+    protected readonly menuItems: IAppMenuItem[] = Object.entries(
+        MENU_ITEMS,
+    ).map(([key, value]) => ({ title: key, ...value }));
 
-    filterMenuMainMenu(
+    protected filterMenuMainMenu(
         mainMenuName: string,
         equals: boolean,
     ): (item: IAppMenuItem) => boolean {

@@ -8,7 +8,7 @@ import { IAccountRes } from '@app/utils';
     templateUrl: './user-card.component.html',
     styleUrl: './user-card.component.scss',
     imports: [RouterLink],
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     providers: [NgForm],
 })
 export class UserCradComponent {

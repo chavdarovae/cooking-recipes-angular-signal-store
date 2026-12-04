@@ -75,11 +75,11 @@ export class UserListComponent {
     protected query: Signal<UserQuery> = computed(() => {
         const qp = this.state.queryParams();
         return new UserQuery(
-            qp?.get('search') ?? undefined,
-            qp?.get('role') ?? undefined,
             qp?.get('page') ?? undefined,
             qp?.get('pageSize') ?? undefined,
             qp?.get('sort') ?? undefined,
+            qp?.get('search') ?? undefined,
+            qp?.get('role') ?? undefined,
         );
     });
     protected userList$ = toObservable(this.query).pipe(
@@ -90,7 +90,7 @@ export class UserListComponent {
         switchMap((query: UserQuery) => this.getAll(query)),
     );
 
-    // auxiliary variables
+    // auxiliary constants
     protected readonly userRolesEnum = UserRolesEnum;
 
     constructor() {

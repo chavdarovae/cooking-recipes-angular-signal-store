@@ -7,9 +7,10 @@ import { AuthStore } from '../stores/auth.store';
     providedIn: 'root',
 })
 export class AuthGuard implements CanActivate {
-    authStore = inject(AuthStore);
-    alertSrevice = inject(AlertService);
-    router = inject(Router);
+    // services
+    private authStore = inject(AuthStore);
+    private alertSrevice = inject(AlertService);
+    private router = inject(Router);
 
     canActivate(): boolean {
         if (this.authStore.currUser()) {

@@ -6,8 +6,8 @@ import { AlertService } from '../../util-services/alert.service';
     imports: [],
     templateUrl: './alert.component.html',
     styleUrl: './alert.component.scss',
-    changeDetection: ChangeDetectionStrategy.OnPush
+    changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AlertComponent {
-    alertService = inject(AlertService);
+    protected alertService = inject(AlertService);
 }

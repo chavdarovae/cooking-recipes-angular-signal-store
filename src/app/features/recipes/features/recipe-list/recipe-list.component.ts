@@ -68,11 +68,11 @@ export class RecipeListComponent {
     protected query: Signal<RecipeQuery> = computed(() => {
         const qp = this.state.queryParams();
         return new RecipeQuery(
-            qp?.get('search') ?? undefined,
-            qp?.get('owner') ?? undefined,
             qp?.get('page') ?? undefined,
             qp?.get('pageSize') ?? undefined,
             qp?.get('sort') ?? undefined,
+            qp?.get('search') ?? undefined,
+            qp?.get('owner') ?? undefined,
         );
     });
 
