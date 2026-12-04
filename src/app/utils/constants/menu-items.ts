@@ -2,6 +2,10 @@ import { UserRolesEnum } from '../enums/user.enums';
 import { IAppMenuItem } from '../interfaces/general.interfaces';
 
 export const MENU_ITEMS: Record<string, IAppMenuItem> = {
+    about: {
+        path: 'about',
+        roles: [UserRolesEnum.ADMIN, UserRolesEnum.USER, UserRolesEnum.GUEST],
+    },
     recipes: {
         path: 'recipes',
         roles: [UserRolesEnum.ADMIN, UserRolesEnum.USER, UserRolesEnum.GUEST],

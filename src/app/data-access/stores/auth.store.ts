@@ -14,13 +14,16 @@ import { rxMethod } from '@ngrx/signals/rxjs-interop';
 import { Router } from '@angular/router';
 import { UserCreateEditModel } from '@app/features/users/utils/user.models';
 import { IAccountCreate, IAccountRes, UserRolesEnum } from '@app/utils';
+import { HttpErrorResponse } from '@angular/common/http';
 
 interface AuthStoreState {
     currUser: IAccountRes | null | undefined;
+    isBackendResponsive: boolean;
 }
 
 const initialState: AuthStoreState = {
     currUser: undefined,
+    isBackendResponsive: false,
 };
 
 export const AuthStore = signalStore(
@@ -45,21 +48,29 @@ export const AuthStore = signalStore(
                     localStorage.removeItem(store.CURR_USER_STORAGE_KEY);
                 }
             };
+            const setIsBackendResponsive = (isResponsive: boolean) => {
+                patchState(store, { isBackendResponsive: isResponsive });
+            };
             const isCurrUserId = (id: string): boolean => {
                 return store.currUser()?.id === id;
             };
             return {
                 isCurrUserId,
                 setCurrUser,
+                setIsBackendResponsive,
                 getOwnAccount: rxMethod<void>(
                     pipe(
                         switchMap(() =>
                             authService.getOwnAccount().pipe(
-                                tap((account: IAccountRes) =>
-                                    setCurrUser(account),
-                                ),
-                                catchError(() => {
+                                tap((account: IAccountRes) => {
+                                    setCurrUser(account);
+                                    setIsBackendResponsive(true);
+                                }),
+                                catchError((err: HttpErrorResponse) => {
                                     setCurrUser(null);
+                                    if ([401, 403].includes(err.status)) {
+                                        setIsBackendResponsive(true);
+                                    }
                                     return EMPTY;
                                 }),
                             ),

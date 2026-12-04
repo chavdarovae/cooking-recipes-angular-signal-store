@@ -1,0 +1,330 @@
+<div class="container aboutContainer">
+    <div class="noticeBox">
+        <strong>⚠️ Please Note:</strong>
+        The backend for this application is hosted on Render&apos;s free tier. If the service has been inactive, it may enter a spin-down state, so initial
+        requests can take up to
+        <strong>a minute</strong>
+        to respond.
+        <strong>Please be patient while the server wakes up!</strong>
+        @if (!authStore.isBackendResponsive()) {
+            <div class="row row--centered mt-10 mb-10">
+                <div class="loader"></div>
+            </div>
+        }
+    </div>
+
+    <div class="col col--centered w-fc titleSection">
+        <h1>Cooking Recipes Application</h1>
+        <p class="subtitle">Recipe Sharing &amp; Culinary Platform</p>
+    </div>
+
+    <section class="section">
+        <h2>1. Project Overview</h2>
+        <ul>
+            <li>
+                <strong>Application Name:</strong>
+                Cooking Recipes
+            </li>
+            <li>
+                <strong>Application Category / Topic:</strong>
+                Recipe Sharing &amp; Culinary Platform
+            </li>
+            <li>
+                <strong>Main Purpose:</strong>
+                Cooking Recipes is a modern zoneless single-page application built with Angular that allows users to discover, create, and share cooking
+                recipes. It solves the problem of scattered or unorganized personal recipes by providing a centralized, fast, and structured platform where
+                culinary enthusiasts can browse curated dishes, explore step-by-step instructions, and manage their own recipe collections securely.
+            </li>
+        </ul>
+    </section>
+
+    <section class="section">
+        <h2>2. User Access &amp; Permissions</h2>
+
+        <div class="subSection">
+            <h3>Guest (Not Authenticated)</h3>
+            <p>Unauthenticated visitors have public browse access:</p>
+            <ul>
+                <li>
+                    <strong>Available pages / routes:</strong>
+                    Home/Catalog view, Recipe Detail view, Login, Register, and 404 Not Found.
+                </li>
+                <li>
+                    <strong>Public data shown:</strong>
+                    Publicly shared recipe listings, recipe descriptions, ingredients, and preparation steps.
+                </li>
+            </ul>
+        </div>
+
+        <div class="subSection">
+            <h3>
+                Authenticated User (
+                <code>USER</code>
+                role)
+            </h3>
+            <p>Logged-in members can contribute and manage personal content:</p>
+            <ul>
+                <li>
+                    <strong>Main sections / pages:</strong>
+                    Home, Recipe Catalog, User Account, Create/Edit Recipe view.
+                </li>
+                <li>
+                    <strong>Details pages:</strong>
+                    Full recipe views with interactive options and recommendations.
+                </li>
+                <li>
+                    <strong>Create / Edit / Delete actions:</strong>
+                    Users can create new recipes, edit or delete recipes they authored, and manage their account profile.
+                </li>
+            </ul>
+        </div>
+
+        <div class="subSection">
+            <h3>
+                Administrator (
+                <code>ADMIN</code>
+                role)
+            </h3>
+            <p>Has elevated privileges across the platform:</p>
+            <ul>
+                <li>
+                    <strong>Additional access:</strong>
+                    User Management list, User Create/Edit moderation views, and the internal Design System page (
+                    <code>/design-system</code>
+                    ).
+                </li>
+                <li>
+                    <strong>Actions:</strong>
+                    Full administrative control over users, roles, and system records.
+                </li>
+                <li>
+                    <strong>Register as Admin:</strong>
+                    Username must follow the format
+                    <code class="text-accent">admin.&lt;name&gt;@&lt;domain&gt;.&lt;ext&gt;</code>
+                    .
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>3. Authentication &amp; Session Handling</h2>
+
+        <div class="subSection">
+            <h3>Authentication Flow</h3>
+            <ol>
+                <li>
+                    <strong>App Load:</strong>
+                    Triggers an initial session check against the NestJS backend during startup.
+                </li>
+                <li>
+                    <strong>Session Status:</strong>
+                    Relies on secure JWT tokens stored in HttpOnly cookies and sent with credentials.
+                </li>
+                <li>
+                    <strong>Login / Registration:</strong>
+                    Updates user signals inside the auth store/service upon success and redirects to the catalog.
+                </li>
+                <li>
+                    <strong>Logout:</strong>
+                    Clears session signals, revokes server cookies, and resets role to
+                    <code>GUEST</code>
+                    .
+                </li>
+            </ol>
+        </div>
+
+        <div class="subSection">
+            <h3>Session Persistence</h3>
+            <ul>
+                <li>
+                    <strong>State Management:</strong>
+                    Managed via
+                    <code>AuthStore</code>
+                    and
+                    <code>@Injectable()</code>
+                    services using Angular
+                    <code>signal()</code>
+                    and
+                    <code>computed()</code>
+                    state.
+                </li>
+                <li>
+                    <strong>Initial State &amp; Refresh:</strong>
+                    Session cookies verify active credentials and restore the user profile seamlessly on refresh.
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>4. Routing Structure &amp; Constants Architecture</h2>
+        <ul>
+            <li>
+                <strong>Role-Based Protection:</strong>
+                Uses functional route guards (
+                <code>CanActivateFn</code>
+                ) to evaluate permissions against the active user signal before activating routes.
+            </li>
+            <li>
+                <strong>Immutable Constants:</strong>
+                Roles, themes, and route paths are strictly managed via enums and frozen/read-only constants (
+                <code>as const</code>
+                /
+                <code>Object.freeze</code>
+                ).
+            </li>
+        </ul>
+    </section>
+
+    <section class="section">
+        <h2>5. List → Details Flow</h2>
+        <ul>
+            <li>
+                <strong>Catalog / List Page:</strong>
+                Responsive grids and tables built with
+                <code>{{ '@for' }}</code>
+                and
+                <code>{{ '@if' }}</code>
+                , featuring reactive typeahead search and pagination filters.
+            </li>
+            <li>
+                <strong>Details Page:</strong>
+                Extracts IDs from route parameters (
+                <code>:id</code>
+                ) to fetch and display complete entity information.
+            </li>
+        </ul>
+    </section>
+
+    <section class="section">
+        <h2>6. Data Source &amp; Backend</h2>
+        <p>
+            Custom
+            <strong>NestJS REST API</strong>
+            backend paired with MongoDB, communicating securely via Angular
+            <code>HttpClient</code>
+            , CORS credentials, and HttpOnly cookies.
+        </p>
+    </section>
+
+    <section class="section">
+        <h2>7. Data Operations (CRUD)</h2>
+        <ul>
+            <li>
+                <strong>Create (POST):</strong>
+                Validated submission of forms through domain services and
+                <code>HttpClient</code>
+                .
+            </li>
+            <li>
+                <strong>Read (GET):</strong>
+                Reactive collection and single-record loading backed by signals and RxJS streams.
+            </li>
+            <li>
+                <strong>Update (PUT/PATCH):</strong>
+                Immediate signal state updates upon successful record modification.
+            </li>
+            <li>
+                <strong>Delete:</strong>
+                Confirmation dialogs removing records and updating list signals dynamically.
+            </li>
+        </ul>
+    </section>
+
+    <section class="section">
+        <h2>8. Forms &amp; Validation</h2>
+        <ul>
+            <li>
+                <strong>Email Field:</strong>
+                Required, formatted with regex/email validators, and uniqueness-checked.
+            </li>
+            <li>
+                <strong>Password Field:</strong>
+                Required, enforced minimum length and complexity rules.
+            </li>
+            <li>
+                <strong>Text Fields:</strong>
+                Bounded by length constraints with live validation feedback across reactive form controls.
+            </li>
+        </ul>
+    </section>
+
+    <section class="section">
+        <h2>9. Angular-Specific Techniques</h2>
+        <ul>
+            <li>
+                <strong>Zoneless &amp; Signals:</strong>
+                Runs zoneless without
+                <code>zone.js</code>
+                , using
+                <code>ChangeDetectionStrategy.OnPush</code>
+                ,
+                <code>signal()</code>
+                ,
+                <code>computed()</code>
+                ,
+                <code>input()</code>
+                , and
+                <code>output()</code>
+                .
+            </li>
+            <li>
+                <strong>SignalStore &amp; Services:</strong>
+                State and actions organized through
+                <code>signalStore</code>
+                and
+                <code>@Injectable()</code>
+                services with signal-backed state instead of context wrappers.
+            </li>
+            <li>
+                <strong>Styling:</strong>
+                Modern modular SCSS adhering to ITCSS and BEM methodologies.
+            </li>
+        </ul>
+    </section>
+
+    <section class="section">
+        <h2>10. Typical User Flow</h2>
+        <ol>
+            <li>
+                <strong>Discovery:</strong>
+                Browse and search recipes using typeahead filters.
+            </li>
+            <li>
+                <strong>Inspection:</strong>
+                Click recipe cards to view full details at
+                <code>/recipes/:id</code>
+                .
+            </li>
+            <li>
+                <strong>Authentication:</strong>
+                Log in or register securely to unlock contribution tools.
+            </li>
+            <li>
+                <strong>Contribution:</strong>
+                Create and submit new validated recipes.
+            </li>
+        </ol>
+    </section>
+
+    <section class="section">
+        <h2>11. Error &amp; Edge Case Handling</h2>
+        <ul>
+            <li>
+                <strong>Authentication Errors:</strong>
+                Managed via a signal-backed alert service displaying toast notifications.
+            </li>
+            <li>
+                <strong>Network Errors:</strong>
+                Captured by HTTP interceptors and service error handling with status-aware feedback.
+            </li>
+            <li>
+                <strong>Fallback States:</strong>
+                Graceful 404 redirections,
+                <code>{{ '@empty' }}</code>
+                template blocks, and cold-start loading notices.
+            </li>
+        </ul>
+    </section>
+</div>
