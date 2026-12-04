@@ -30,11 +30,11 @@
             <br />
         }
         @if (inpField.errors?.['minlength']) {
-            ⚠️ Enter minimum {{ minLength }} characters
+            ⚠️ Enter minimum {{ minLength() }} characters
             <br />
         }
         @if (inpField.errors?.['maxlength']) {
-            ⚠️ Enter maximum {{ maxLength }} characters
+            ⚠️ Enter maximum {{ maxLength() }} characters
             <br />
         }
     </div>
